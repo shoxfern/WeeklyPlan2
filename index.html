@@ -354,7 +354,7 @@
 
       <!-- 多人翻牌後：大家今天的結果 -->
       <div id="othersDailyResultsBox" class="hidden space-y-2">
-        <div class="text-xs font-black text-slate-500 dark:text-slate-400 px-1">👥 大家今天的翻牌結果</div>
+        <div class="text-xs font-black text-slate-500 dark:text-slate-400 px-1">👥 大家今天的結果</div>
         <div id="othersDailyCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
@@ -404,7 +404,7 @@
       { id: 'balanced', icon: '⚖️', name: '乖乖平衡', desc: '讀書放鬆兼顧' },
       { id: 'hardcore', icon: '🔥', name: '爆肝衝刺', desc: '拚段考卷到底' },
       { id: 'club',     icon: '🕺', name: '社團熱血', desc: '跳舞打球滿檔' },
-      { id: 'chill',    icon: '💤', name: '佛系睡神', desc: '先睡飽再說' }
+      { id: 'chill',    icon: '💤', name: '睡飽再說', desc: '睡飽才有體力' }
     ];
 
     function buildPresetWeekPlan(presetId) {
@@ -439,7 +439,7 @@
       { id: 'rain', icon: '🌧️', title: '全場意外：放學突發大雷雨！', desc: '天空突然傾盆大雨，室外打球跟逛街都淋濕超狼狽；待在室內讀書或休息反而超舒服！', themeClass: 'from-sky-500/20 via-blue-500/15 to-slate-500/20 border-sky-400/60 text-sky-900 dark:text-sky-100' },
       { id: 'outage', icon: '🛜', title: '全場意外：家裡 Wi-Fi 突然斷線！', desc: '晚上網路卡到連手遊都登不進去、影片一直轉圈！原本排娛樂的人被迫放下手機。', themeClass: 'from-red-500/20 via-orange-500/15 to-amber-500/20 border-red-400/60 text-red-900 dark:text-red-100' },
       { id: 'birthday', icon: '🎂', title: '全場意外：好友臨時約吃飯慶生！', desc: '共同死黨在群組喊今晚慶生吃飯唱歌！今天全場都面臨同一道義氣與計畫的考驗！', themeClass: 'from-amber-400/25 via-orange-400/20 to-yellow-400/25 border-amber-400/70 text-amber-950 dark:text-amber-100' },
-      { id: 'free_window', icon: '🎁', title: '全場意外：補習／社團臨時停課！', desc: '意外賺到一段神仙自由空檔！壓力瞬間釋放，電力大幅回充、讀書效率也變好！', themeClass: 'from-emerald-400/25 via-teal-400/20 to-sky-400/20 border-emerald-400/60 text-emerald-950 dark:text-emerald-100' },
+      { id: 'free_window', icon: '🎁', title: '全場意外：補習／社團臨時停課！', desc: '意外賺到一段自由空檔！壓力瞬間釋放，電力大幅回充、讀書效率也變好！', themeClass: 'from-emerald-400/25 via-teal-400/20 to-sky-400/20 border-emerald-400/60 text-emerald-950 dark:text-emerald-100' },
       { id: 'bogo_tea', icon: '🧋', title: '全場意外：巷口手搖飲買一送一！', desc: '放學路上剛好遇到招牌飲料買一送一！有準時吃飯再配上一杯，元氣瞬間滿格！', themeClass: 'from-orange-400/25 via-amber-400/20 to-yellow-300/25 border-orange-400/60 text-orange-950 dark:text-orange-100' },
       { id: 'cold_front', icon: '🥶', title: '全場意外：傍晚寒流來襲氣溫驟降！', desc: '晚上突然變超冷只想鑽被窩！睡夠的人精神穩穩的，熬夜沒睡飽的人特別容易犯睏！', themeClass: 'from-cyan-500/20 via-blue-500/20 to-indigo-500/20 border-cyan-400/60 text-cyan-950 dark:text-cyan-100' }
     ];
@@ -1239,7 +1239,7 @@
 
       const badge = document.getElementById('staminaPreviewBadge');
       if (overDays > 0) {
-        badge.textContent = `🔴 快過勞 (${overDays}天)`;
+        badge.textContent = `🔴 過勞 (${overDays}天)`;
         badge.className = 'px-2.5 py-1 rounded-full text-xs font-black bg-red-500/20 text-red-600 dark:text-red-300 animate-pulse shrink-0';
       } else if (lowDays > 0) {
         badge.textContent = `🟡 有點累`;
