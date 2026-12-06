@@ -130,7 +130,7 @@
     </div>
   </header>
 
-  <!-- 即時「🎴 翻牌！」快閃特效（無 321 倒數，翻牌完立刻看結果） -->
+  <!-- 即時「🎴 翻牌！」快閃特效（無 321 倒數） -->
   <div id="revealFlashOverlay" class="hidden fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-6">
     <div id="revealFlashPill" class="px-10 py-5 rounded-3xl bg-gradient-to-r from-sky-600 via-blue-600 to-amber-500 text-white font-black text-3xl sm:text-4xl shadow-2xl border-4 border-white tracking-widest">
       🎴 翻牌！
@@ -149,9 +149,8 @@
         class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-black text-center text-lg text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-500"
         onkeydown="if(event.key==='Enter') confirmJoin()" />
 
-      <!-- 預選生活型態 -->
       <div class="space-y-2">
-        <div class="text-[11px] font-black text-slate-500 dark:text-slate-400 text-center">先選一個最像你的生活型態</div>
+        <div class="text-[11px] font-black text-slate-500 dark:text-slate-400 text-center">先選一個最像你的生活型態（進去後可自由改）</div>
         <div id="joinPresetGrid" class="grid grid-cols-2 gap-2"></div>
       </div>
 
@@ -242,10 +241,8 @@
           </span>
         </div>
 
-        <!-- 7 天三色電量燈號列 -->
         <div id="miniWeeklyStaminaBar" class="grid grid-cols-7 gap-1"></div>
 
-        <!-- 快速套用生活型態膠囊條 -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-slate-200/70 dark:border-slate-800">
           <span class="text-[11px] font-bold text-slate-400 shrink-0">快速套用：</span>
           <div id="planningPresetStrip" class="flex items-center gap-1.5"></div>
@@ -414,18 +411,18 @@
         if (presetId === 'hardcore') {
           plan[d] = isWd
             ? { bedtime: 25, meals: { b17: true }, slots: { b17: { cat: 'study', text: '算數學寫作業' }, b20: { cat: 'study', text: '背英文複習' }, b23: { cat: 'study', text: '刷考古題' } } }
-            : { bedtime: 24, meals: { b08: true, b11: true, b17: true }, slots: { b08: { cat: 'study', text: '晨讀複習' }, b11: { cat: 'study', text: '寫講義' }, b14: { cat: 'study', text: '整理筆記' }, b17: { cat: 'own_social', text: '吃飯休息' }, b20: { cat: 'own_fun', text: '打手遊放鬆' }, b23: { cat: 'own_fun', text: '聽歌滑手機' } } };
+            : { bedtime: 24, meals: { b08: true, b11: true, b17: true }, slots: { b08: { cat: 'study', text: '晨讀複習' }, b11: { cat: 'study', text: '寫講義' }, b14: { cat: 'study', text: '整理筆記' }, b17: { cat: 'own_social', text: '吃飯休息' }, b20: { cat: 'own_fun', text: '滑影片放鬆' }, b23: { cat: 'own_fun', text: '聽歌滑手機' } } };
         } else if (presetId === 'club') {
           plan[d] = isWd
-            ? { bedtime: 24, meals: { b17: true }, slots: { b17: { cat: 'own_hobby', text: '跳舞/打球' }, b20: { cat: 'study', text: '寫作業複習' }, b23: { cat: 'own_fun', text: '滑IG看片' } } }
-            : { bedtime: 25, meals: { b11: true, b17: true }, slots: { b08: { cat: 'sleep', text: '補眠睡飽' }, b11: { cat: 'own_hobby', text: '社團團練' }, b14: { cat: 'own_hobby', text: '跳舞流汗' }, b17: { cat: 'own_social', text: '跟朋友吃飯' }, b20: { cat: 'own_fun', text: '打手遊' }, b23: { cat: 'own_fun', text: '追劇滑手機' } } };
+            ? { bedtime: 24, meals: { b17: true }, slots: { b17: { cat: 'own_hobby', text: '跳舞/打球' }, b20: { cat: 'study', text: '寫作業複習' }, b23: { cat: 'own_fun', text: '滑IG看影片' } } }
+            : { bedtime: 25, meals: { b11: true, b17: true }, slots: { b08: { cat: 'sleep', text: '補眠睡飽' }, b11: { cat: 'own_hobby', text: '社團團練' }, b14: { cat: 'own_hobby', text: '跳舞流汗' }, b17: { cat: 'own_social', text: '跟朋友吃飯' }, b20: { cat: 'own_fun', text: '滑影片追劇' }, b23: { cat: 'own_fun', text: '滑手機放空' } } };
         } else if (presetId === 'chill') {
           plan[d] = isWd
-            ? { bedtime: 22, meals: { b17: true }, slots: { b17: { cat: 'own_fun', text: '看動漫放空' }, b20: { cat: 'own_fun', text: '打手遊' }, b23: { cat: 'sleep', text: '睡覺' } } }
-            : { bedtime: 23, meals: { b11: true, b17: true }, slots: { b08: { cat: 'sleep', text: '睡到自然醒' }, b11: { cat: 'own_fun', text: '滑手機放空' }, b14: { cat: 'own_fun', text: '追劇看YT' }, b17: { cat: 'own_social', text: '跟家人吃飯' }, b20: { cat: 'own_fun', text: '打手遊' }, b23: { cat: 'sleep', text: '早睡' } } };
+            ? { bedtime: 22, meals: { b17: true }, slots: { b17: { cat: 'own_fun', text: '看動漫滑影片' }, b20: { cat: 'own_fun', text: '聽歌放空' }, b23: { cat: 'sleep', text: '睡覺' } } }
+            : { bedtime: 23, meals: { b11: true, b17: true }, slots: { b08: { cat: 'sleep', text: '睡到自然醒' }, b11: { cat: 'own_fun', text: '滑手機放空' }, b14: { cat: 'own_fun', text: '追劇看YT' }, b17: { cat: 'own_social', text: '跟家人吃飯' }, b20: { cat: 'own_fun', text: '看漫畫小說' }, b23: { cat: 'sleep', text: '早睡' } } };
         } else {
           plan[d] = isWd
-            ? { bedtime: 23, meals: { b17: true }, slots: { b17: { cat: 'study', text: '寫作業複習' }, b20: { cat: 'own_fun', text: '打手遊' }, b23: { cat: 'own_fun', text: '滑手機聽歌' } } }
+            ? { bedtime: 23, meals: { b17: true }, slots: { b17: { cat: 'study', text: '寫作業複習' }, b20: { cat: 'own_fun', text: '滑影片放鬆' }, b23: { cat: 'own_fun', text: '聽歌滑手機' } } }
             : { bedtime: 24, meals: { b11: true, b17: true }, slots: { b08: { cat: 'sleep', text: '週末補眠' }, b11: { cat: 'study', text: '複習功課' }, b14: { cat: 'own_hobby', text: '跳舞' }, b17: { cat: 'own_social', text: '逛街吃飯' }, b20: { cat: 'own_fun', text: '打手遊' }, b23: { cat: 'own_fun', text: '追劇放空' } } };
         }
       }
@@ -433,19 +430,222 @@
     }
 
     /**************************************************************
-     * 2. 隨機全場事件卡（6 張，系統隨機觸發）
+     * 2. 關鍵字語意掃描引擎（審查每位玩家真實填寫內容，自動貼上環境與活動標籤）
+     **************************************************************/
+    const KEYWORD_RULES = {
+      gaming: [
+        '手遊', '傳說', '原神', '星鐵', '崩鐵', '鳴潮', '絕區零', '蔚藍', '麥塊', 'minecraft',
+        'lol', '英雄聯盟', '特戰', '瓦羅蘭', '吃雞', '絕地', '王者', 'apex', '荒野', '蛋仔',
+        'switch', 'ps5', 'steam', '電玩', '電動', '遊戲', '排位', '打game', '寶可夢', '電腦遊戲', '刷副本'
+      ],
+      boardgame: [
+        '桌遊', '狼人殺', '阿瓦隆', '矮人礦坑', '麻將', '撲克', '大老二', 'uno', '劇本殺', '密室', '卡牌'
+      ],
+      videoSocial: [
+        '滑影片', '看影片', '影片', 'yt', 'youtube', 'reels', 'shorts', '抖音', 'tiktok',
+        '追劇', '動漫', '動畫', '電影', 'netflix', 'disney', '影集', '韓劇', '日劇', '美劇', '看番',
+        'ig', 'instagram', 'threads', '脆', '滑手機', '社群', 'dcard', 'fb', '臉書', '直播', '實況', 'b站', 'bilibili', '短影音'
+      ],
+      onlineClass: [
+        '線上課', '線上補習', '函授', '網課', '視訊課', '線上英文', '線上家教'
+      ],
+      readingCreate: [
+        '小說', '漫畫', '看書', '閱讀', '課外書', '雜誌', '畫畫', '繪畫', '電繪', '素描',
+        '寫作', '寫小說', '剪片', '剪輯', '攝影', '修圖', '手作', '拼圖', '積木', '寫程式', 'coding'
+      ],
+      outdoor: [
+        '打球', '排球', '籃球', '羽球', '網球', '桌球', '足球', '棒球', '跑步', '慢跑', '散步',
+        '逛街', '夜市', '出門', '買東西', '補習', 'k書', '圖書館', '咖啡廳', '騎車', '腳踏車',
+        '爬山', '公園', '唱歌', 'ktv', '吃飯', '聚餐', '宵夜', '買飲料', '打工', '練球', '看電影'
+      ],
+      danceMusic: [
+        '跳舞', '練舞', '街舞', '熱舞', '吉他', '鋼琴', '樂器', '練團', '彈琴', '唱歌', '練唱',
+        '貝斯', '爵士鼓', '打鼓', '烏克麗麗', '小提琴', '社團', '團練', '聽團', '音樂'
+      ],
+      fitness: [
+        '健身', '重訓', '運動', '瑜伽', '核心', '伏地挺身', '游泳', '跳繩', '拉筋', '流汗'
+      ],
+      mathSci: [
+        '數學', '算數', '物理', '化學', '微積分', '計算', '數a', '數b', '理化', '解題', '算題'
+      ],
+      memoStudy: [
+        '英文', '單字', '國文', '古文', '歷史', '地理', '公民', '生物', '地科', '背書', '作文',
+        '講義', '作業', '功課', '筆記', '複習', '預習', '考卷', '讀書', '念書', '唸書', '自習', '段考', '學測', '考古題', '晨讀'
+      ],
+      cramClub: [
+        '補習', '社團', '團練', '家教', '才藝', '畫室', '舞社', '補習班'
+      ],
+      socialOther: [
+        '朋友', '同學', '聚餐', '聊天', '逛街', '夜市', '唱歌', '約會', '家人', '爸媽', '聚會', '團練', '打球', '桌遊', '逛'
+      ],
+      restChill: [
+        '睡覺', '補眠', '午睡', '小睡', '賴床', '放空', '發呆', '耍廢', '躺', '休息', '聽歌', '聽音樂', '洗澡', '整理', '早睡'
+      ],
+      explicitWifi: [
+        '網路', 'wifi', '網購', '蝦皮', '線上', '直播', '查資料', '雲端', '下載', '更新', '聊天軟體', 'line'
+      ],
+      explicitPower: [
+        '電腦', '筆電', '剪片', '電繪', '電視', '冷氣', '充電', 'switch', 'ps5'
+      ]
+    };
+
+    // 掃描單一 3 小時區段的文字與分類，回傳該時段的所有特徵標籤集合
+    function scanSlotTags(rawText, cat) {
+      const txt = (rawText || '').toLowerCase();
+      const tags = new Set();
+
+      Object.entries(KEYWORD_RULES).forEach(([tagName, words]) => {
+        if (words.some(w => txt.includes(w))) {
+          tags.add(tagName);
+        }
+      });
+
+      // 依環境依賴規則自動衍生 Wi-Fi 與電力標籤（滑影片、手遊、追劇、線上課通通需要 Wi-Fi）
+      if (tags.has('videoSocial') || tags.has('gaming') || tags.has('onlineClass') || tags.has('explicitWifi')) {
+        tags.add('needsWifi');
+      }
+      if (tags.has('videoSocial') || tags.has('gaming') || tags.has('onlineClass') || tags.has('explicitPower') || cat === 'study') {
+        tags.add('needsPower');
+      }
+
+      // 分類語意保底（僅在完全沒命中特定細項時，不亂貼「手遊/桌遊」標籤）
+      if (cat === 'study' && !tags.has('mathSci') && !tags.has('memoStudy') && !tags.has('onlineClass')) {
+        tags.add('memoStudy');
+      }
+      if (cat === 'sleep') {
+        tags.add('restChill');
+      }
+      if (cat === 'own_social') {
+        tags.add('socialOther');
+      }
+
+      return tags;
+    }
+
+    // 掃描單一玩家某一天所有有效時段的標籤與具體活動清單
+    function scanDayProfile(dayPlan, dIdx) {
+      const bedtime = dayPlan.bedtime || (dIdx < 5 ? 23 : 24);
+      const slotDefs = dIdx < 5 ? WEEKDAY_3H_SLOTS : WEEKEND_3H_SLOTS;
+      const allTags = new Set();
+      const tagTasks = {}; // { tagName: ['滑影片', '算數學', ...] }
+      const taggedSlots = [];
+
+      slotDefs.forEach(sd => {
+        let blockHrs = sd.baseHours;
+        if (sd.id === 'b20' && bedtime === 22) blockHrs = 2;
+        if (sd.id === 'b23') blockHrs = Math.max(0, bedtime - 23);
+        if (blockHrs <= 0) return;
+
+        const hasMeal = sd.canMeal && !!(dayPlan.meals && dayPlan.meals[sd.id]);
+        const actHrs = Math.max(0, blockHrs - (hasMeal ? 1 : 0));
+        if (actHrs <= 0) return;
+
+        const item = (dayPlan.slots && dayPlan.slots[sd.id]) ? dayPlan.slots[sd.id] : { cat: 'own_fun', text: '' };
+        const slotTags = scanSlotTags(item.text, item.cat);
+        const cleanText = (item.text || '').trim();
+
+        slotTags.forEach(t => {
+          allTags.add(t);
+          if (cleanText) {
+            if (!tagTasks[t]) tagTasks[t] = [];
+            if (!tagTasks[t].includes(cleanText)) tagTasks[t].push(cleanText);
+          }
+        });
+
+        taggedSlots.push({ slotId: sd.id, cat: item.cat, text: cleanText, actHrs, tags: slotTags });
+      });
+
+      return { allTags, tagTasks, taggedSlots };
+    }
+
+    /**************************************************************
+     * 3. 全場隨機意外事件卡（10 種，開跑前會先掃描全場填寫內容動態篩選！）
      **************************************************************/
     const GLOBAL_EVENT_CARDS = [
-      { id: 'rain', icon: '🌧️', title: '全場意外：放學突發大雷雨！', desc: '天空突然傾盆大雨，室外打球跟逛街都淋濕超狼狽；待在室內讀書或休息反而超舒服！', themeClass: 'from-sky-500/20 via-blue-500/15 to-slate-500/20 border-sky-400/60 text-sky-900 dark:text-sky-100' },
-      { id: 'outage', icon: '🛜', title: '全場意外：家裡 Wi-Fi 突然斷線！', desc: '晚上網路卡到連手遊都登不進去、影片一直轉圈！原本排娛樂的人被迫放下手機。', themeClass: 'from-red-500/20 via-orange-500/15 to-amber-500/20 border-red-400/60 text-red-900 dark:text-red-100' },
-      { id: 'birthday', icon: '🎂', title: '全場意外：好友臨時約吃飯慶生！', desc: '共同死黨在群組喊今晚慶生吃飯唱歌！今天全場都面臨同一道義氣與計畫的考驗！', themeClass: 'from-amber-400/25 via-orange-400/20 to-yellow-400/25 border-amber-400/70 text-amber-950 dark:text-amber-100' },
-      { id: 'free_window', icon: '🎁', title: '全場意外：補習／社團臨時停課！', desc: '意外賺到一段自由空檔！壓力瞬間釋放，電力大幅回充、讀書效率也變好！', themeClass: 'from-emerald-400/25 via-teal-400/20 to-sky-400/20 border-emerald-400/60 text-emerald-950 dark:text-emerald-100' },
-      { id: 'bogo_tea', icon: '🧋', title: '全場意外：巷口手搖飲買一送一！', desc: '放學路上剛好遇到招牌飲料買一送一！有準時吃飯再配上一杯，元氣瞬間滿格！', themeClass: 'from-orange-400/25 via-amber-400/20 to-yellow-300/25 border-orange-400/60 text-orange-950 dark:text-orange-100' },
-      { id: 'cold_front', icon: '🥶', title: '全場意外：傍晚寒流來襲氣溫驟降！', desc: '晚上突然變超冷只想鑽被窩！睡夠的人精神穩穩的，熬夜沒睡飽的人特別容易犯睏！', themeClass: 'from-cyan-500/20 via-blue-500/20 to-indigo-500/20 border-cyan-400/60 text-cyan-950 dark:text-cyan-100' }
+      {
+        id: 'outage',
+        icon: '🛜',
+        title: '全場意外：家裡 Wi-Fi 突然大斷線！',
+        desc: '網路整個癱瘓！需要連線的滑影片、追劇、打手遊、線上課全部轉圈不能用；離線讀書或休息的人反而免災！',
+        requiresAnyTag: ['needsWifi'],
+        themeClass: 'from-red-500/20 via-orange-500/15 to-amber-500/20 border-red-400/60 text-red-900 dark:text-red-100'
+      },
+      {
+        id: 'rain',
+        icon: '🌧️',
+        title: '全場意外：放學突發大雷雨！',
+        desc: '天空突然傾盆大雨！有排打球、逛街、補習通勤等外出行程的人淋超慘；待在室內的人意外超舒服！',
+        requiresAnyTag: ['outdoor'],
+        themeClass: 'from-sky-500/20 via-blue-500/15 to-slate-500/20 border-sky-400/60 text-sky-900 dark:text-sky-100'
+      },
+      {
+        id: 'power_cut',
+        icon: '⚡',
+        title: '全場意外：社區短暫跳電 40 分鐘！',
+        desc: '整條街突然一片漆黑、冷氣跟電腦全停擺！書桌跟 3C 族被迫中斷，趁黑休息放空反而撿到喘息時間。',
+        requiresAnyTag: ['needsPower'],
+        themeClass: 'from-indigo-500/20 via-slate-500/20 to-amber-500/15 border-indigo-400/60 text-indigo-950 dark:text-indigo-100'
+      },
+      {
+        id: 'free_window',
+        icon: '🎁',
+        title: '全場意外：補習／社團臨時停課一次！',
+        desc: '意外賺到一段神仙空檔！壓力瞬間釋放，電力大幅回充，原本有排學習或練習的人效率整個起飛！',
+        requiresAnyTag: ['cramClub', 'memoStudy', 'mathSci', 'danceMusic'],
+        themeClass: 'from-emerald-400/25 via-teal-400/20 to-sky-400/20 border-emerald-400/60 text-emerald-950 dark:text-emerald-100'
+      },
+      {
+        id: 'pop_quiz',
+        icon: '📢',
+        title: '全場意外：班群公告明天臨時加考小考！',
+        desc: '班長突然在群組轉傳老師通知「明天第一節考一張」！原本就有排讀書的人超穩，沒排書的人瞬間冷汗直流！',
+        weekdayOrSun: true,
+        themeClass: 'from-rose-500/20 via-amber-500/15 to-orange-500/20 border-rose-400/60 text-rose-950 dark:text-rose-100'
+      },
+      {
+        id: 'group_gossip',
+        icon: '📱',
+        title: '全場意外：班群突然爆大八卦 99+ 訊息！',
+        desc: '手機通知震到像地震，全班都在群組瘋狂吃瓜！手邊正在專心做事的人面臨超強分心誘惑！',
+        universal: true,
+        themeClass: 'from-fuchsia-500/15 via-sky-500/15 to-amber-500/15 border-fuchsia-400/50 text-slate-900 dark:text-slate-100'
+      },
+      {
+        id: 'birthday',
+        icon: '🎂',
+        title: '全場意外：共同好友臨時約慶生吃宵夜！',
+        desc: '死黨突然在群組喊今晚慶生吃飯唱歌！今天全場都面臨同一道「義氣 vs 原定計畫」的殘酷考驗！',
+        universal: true,
+        themeClass: 'from-amber-400/25 via-orange-400/20 to-yellow-400/25 border-amber-400/70 text-amber-950 dark:text-amber-100'
+      },
+      {
+        id: 'bogo_tea',
+        icon: '🧋',
+        title: '全場意外：巷口手搖買一送一＋超商 65 折！',
+        desc: '回家路上剛好遇到招牌飲料買一送一！有按時吃正餐再配上一杯，元氣值直接飆到滿格！',
+        universal: true,
+        themeClass: 'from-orange-400/25 via-amber-400/20 to-yellow-300/25 border-orange-400/60 text-orange-950 dark:text-orange-100'
+      },
+      {
+        id: 'cold_front',
+        icon: '🥶',
+        title: '全場意外：傍晚寒流來襲氣溫驟降！',
+        desc: '晚上突然變超冷只想鑽進棉被！睡滿 8 小時的人元氣穩穩的，熬夜沒睡飽的人特別容易直接破功犯睏！',
+        universal: true,
+        themeClass: 'from-cyan-500/20 via-blue-500/20 to-indigo-500/20 border-cyan-400/60 text-cyan-950 dark:text-cyan-100'
+      },
+      {
+        id: 'family_visit',
+        icon: '🧹',
+        title: '全場意外：週末家裡臨時大掃除／親戚來訪！',
+        desc: '爸媽突然宣布客廳要整理、等等親戚要來吃飯！週末原本悠哉的自由時段突然被徵召幫忙！',
+        weekendOnly: true,
+        themeClass: 'from-amber-500/20 via-emerald-500/15 to-teal-500/15 border-amber-400/60 text-amber-950 dark:text-amber-100'
+      }
     ];
 
     /**************************************************************
-     * 3. 36 則聖經經文與勉勵庫
+     * 4. 36 則聖經經文與勉勵庫
      **************************************************************/
     const BIBLE_VERSES = [
       { id: 1, cat: 'burnout', catName: '安息得力', ref: '詩篇 127:2', text: '你們清晨早起，夜晚安歇，吃勞碌得來的飯，本是枉然；惟有耶和華所親愛的，必叫他安然睡覺。', advice: '塞滿行程不代表高效率，先睡飽才能走得長遠！' },
@@ -456,7 +656,7 @@
       { id: 6, cat: 'burnout', catName: '安息得力', ref: '詩篇 23:2-3', text: '他使我躺臥在青草地上，領我在可安歇的水邊。他使我的靈魂甦醒。', advice: '睡飽一覺能讓頭腦重新甦醒，比熬夜硬撐有效多了！' },
 
       { id: 7, cat: 'distracted', catName: '節制自律', ref: '箴言 25:28', text: '人不制伏自己的心，好像毀壞的城邑沒有牆垣。', advice: '先完成原本設定的讀書目標再碰手機，幫時間守住界線。' },
-      { id: 8, cat: 'distracted', catName: '節制自律', ref: '哥林多前書 6:12', text: '凡事我都可行，但不都有益處。凡事我都可行，但無論哪一件，我總不受它的轄制。', advice: '手遊跟社群是拿來放鬆的，別反過來被通知訊息綁架！' },
+      { id: 8, cat: 'distracted', catName: '節制自律', ref: '哥林多前書 6:12', text: '凡事我都可行，但不都有益處。凡事我都可行，但無論哪一件，我總不受它的轄制。', advice: '娛樂跟社群是拿來放鬆的，別反過來被通知訊息綁架！' },
       { id: 9, cat: 'distracted', catName: '節制自律', ref: '提摩太後書 1:7', text: '因為神賜給我們，不是膽怯的心，乃是剛強、仁愛、謹守的心。', advice: '你裡面有「謹守」的力量，下次遇誘惑勇敢選對自己有益的！' },
       { id: 10, cat: 'distracted', catName: '節制自律', ref: '箴言 4:23', text: '你要保守你心，勝過保守一切，因為一生的果效是由心發出。', advice: '讀書時開勿擾模式，先專注讀完再盡情去玩。' },
       { id: 11, cat: 'distracted', catName: '節制自律', ref: '加拉太書 5:22-23', text: '聖靈所結的果子，就是仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制。', advice: '節制不是不快樂，而是在對的時間做對的事。' },
@@ -470,7 +670,7 @@
       { id: 18, cat: 'diligent', catName: '殷勤耕耘', ref: '提摩太前書 4:12', text: '不可叫人小看你年輕，總要在言語、行為、愛心、信心、清潔上，都作信徒的榜樣。', advice: '你展現出的自律與時間規劃已經非常成熟，為自己拍手！' },
 
       { id: 19, cat: 'hedonist', catName: '愛惜光陰', ref: '以弗所書 5:15-16', text: '你們要謹慎行事，不要像愚昧人，當像智慧人。要愛惜光陰，因為現今的世代邪惡。', advice: '青春很精彩，但記得每天先留一段時間給學習與未來。' },
-      { id: 20, cat: 'hedonist', catName: '愛惜光陰', ref: '傳道書 11:9', text: '少年人哪，你在幼年時當快樂。在幼年的日子，使你的心歡暢...卻要知道，為這一切的事，神必審問你。', advice: '盡情享受打手遊、跳舞的同時，也別忘了對課業本分負責喔！' },
+      { id: 20, cat: 'hedonist', catName: '愛惜光陰', ref: '傳道書 11:9', text: '少年人哪，你在幼年時當快樂。在幼年的日子，使你的心歡暢...卻要知道，為這一切的事，神必審問你。', advice: '盡情享受興趣與放鬆的同時，也別忘了對課業本分負責喔！' },
       { id: 21, cat: 'hedonist', catName: '愛惜光陰', ref: '傳道書 3:1', text: '凡事都有定期，天下萬務都有定時。', advice: '玩樂有定時、讀書有定時，先苦後甘玩起來更踏實！' },
       { id: 22, cat: 'hedonist', catName: '愛惜光陰', ref: '詩篇 90:12', text: '求你指教我們怎樣數算自己的日子，好叫我們得著智慧的心。', advice: '每天只要先撥出一個 3 小時區段給正事，你會發現自己潛力無窮。' },
       { id: 23, cat: 'hedonist', catName: '愛惜光陰', ref: '箴言 12:11', text: '耕種自己田地的，必得飽食；追隨虛浮的，卻是無知。', advice: '放鬆完記得回頭耕耘實力，紮實的收穫會更有成就感。' },
@@ -492,7 +692,7 @@
     ];
 
     /**************************************************************
-     * 4. 每 3 小時區段、電量燈號與狀態變數
+     * 5. 每 3 小時區段、電量燈號與狀態變數
      **************************************************************/
     const DAYS = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
     const SHORT_DAYS = ['一', '二', '三', '四', '五', '六', '日'];
@@ -505,7 +705,7 @@
 
     const CARD_TYPES = [
       { id: 'study', icon: '📘', short: '讀書', defaultText: '複習功課', activeClass: 'bg-sky-600 text-white border-sky-400 shadow-md scale-[1.04]' },
-      { id: 'own_fun', icon: '🎮', short: '娛樂', defaultText: '打手遊', activeClass: 'bg-amber-500 text-white border-amber-300 shadow-md scale-[1.04]' },
+      { id: 'own_fun', icon: '🎮', short: '娛樂', defaultText: '滑影片放鬆', activeClass: 'bg-amber-500 text-white border-amber-300 shadow-md scale-[1.04]' },
       { id: 'own_hobby', icon: '🏐', short: '興趣', defaultText: '跳舞', activeClass: 'bg-emerald-600 text-white border-emerald-400 shadow-md scale-[1.04]' },
       { id: 'own_social', icon: '🧋', short: '日常', defaultText: '跟朋友聊天', activeClass: 'bg-orange-500 text-white border-orange-300 shadow-md scale-[1.04]' },
       { id: 'sleep', icon: '💤', short: '睡覺', defaultText: '補眠睡覺', activeClass: 'bg-teal-600 text-white border-teal-400 shadow-md scale-[1.04]' }
@@ -564,9 +764,9 @@
       }
       return { icon: '🟢', label: '滿電', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-400/40' };
     }
-
+    // ==================== 第一部分結束，請直接接上第二部分 ====================
     /**************************************************************
-     * 5. 本地儲存、背景同步與資料相容
+     * 6. 本地儲存、背景同步與資料匯出
      **************************************************************/
     function saveSoloState() {
       if (!IS_SOLO_MODE) return;
@@ -815,7 +1015,7 @@
     function exportToSheetFromAdmin() { haptic(20); exportResultsToSheet(true); }
 
     /**************************************************************
-     * 6. 資料相容與體力骨牌計算核心
+     * 7. 資料相容與體力骨牌計算核心
      **************************************************************/
     function ensurePlayerPlan(player) {
       const defWeek = buildPresetWeekPlan(player.preset || 'balanced');
@@ -907,7 +1107,7 @@
     }
 
     /**************************************************************
-     * 7. 生活型態預選與卡片操作
+     * 8. 生活型態預選與卡片操作
      **************************************************************/
     function renderPresetButtons() {
       document.getElementById('joinPresetGrid').innerHTML = LIFESTYLE_PRESETS.map(pr => {
@@ -1239,7 +1439,7 @@
 
       const badge = document.getElementById('staminaPreviewBadge');
       if (overDays > 0) {
-        badge.textContent = `🔴 過勞 (${overDays}天)`;
+        badge.textContent = `🔴 快過勞 (${overDays}天)`;
         badge.className = 'px-2.5 py-1 rounded-full text-xs font-black bg-red-500/20 text-red-600 dark:text-red-300 animate-pulse shrink-0';
       } else if (lowDays > 0) {
         badge.textContent = `🟡 有點累`;
@@ -1261,7 +1461,7 @@
     }
 
     /**************************************************************
-     * 8. 登入、切換與個人版控制
+     * 9. 登入、切換與個人版控制
      **************************************************************/
     function openJoinModal() {
       haptic(12); renderPresetButtons();
@@ -1406,36 +1606,60 @@
     }
 
     /**************************************************************
-     * 9. 高中生生活化事件庫 ＋ 隨機全場事件 ＋ 骨牌模擬
+     * 10. 語意動態匹配引擎：全場隨機篩卡 ＋ 55+ 高中生分眾題庫 ＋ 跨玩家連動
      **************************************************************/
     function seededRandom(seed) { let x = Math.sin(seed) * 10000; return x - Math.floor(x); }
 
-    function pickNonRepeatingIndex(dayIdx, poolLength, playerSeed) {
-      const indices = Array.from({ length: poolLength }, (_, i) => i);
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(seededRandom(playerSeed + i * 37) * (i + 1));
-        [indices[i], indices[j]] = [indices[j], indices[i]];
+    function shuffleWithSeed(arr, seed) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(seededRandom(seed + i * 41 + 13) * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return indices[dayIdx % poolLength];
+      return copy;
     }
 
-    function getGlobalEventForDay(dayIdx, baseSeed, activeDaysList) {
+    // 掃描全場所有玩家當天實際填寫的內容，動態決定整週哪幾天出現哪張「真的會打到人」的全場意外卡
+    function computeWeeklyGlobalEvents(allPlayers, baseSeed, activeDaysList) {
       const seed = baseSeed || 12345;
-      const poolDays = [...(activeDaysList || [0, 1, 2, 3, 4, 5, 6])];
-      for (let i = poolDays.length - 1; i > 0; i--) {
-        const j = Math.floor(seededRandom(seed + i * 53 + 7) * (i + 1));
-        [poolDays[i], poolDays[j]] = [poolDays[j], poolDays[i]];
-      }
-      const eventCount = poolDays.length >= 7 ? 4 : 3;
-      const pos = poolDays.slice(0, eventCount).indexOf(dayIdx);
-      if (pos === -1) return null;
+      const activeDays = [...(activeDaysList || [0, 1, 2, 3, 4, 5, 6])];
+      const eventCount = activeDays.length >= 7 ? 4 : 3;
+      const chosenDays = shuffleWithSeed(activeDays, seed + 77).slice(0, eventCount).sort((a, b) => a - b);
 
-      const cardIndices = GLOBAL_EVENT_CARDS.map((_, i) => i);
-      for (let i = cardIndices.length - 1; i > 0; i--) {
-        const j = Math.floor(seededRandom(seed + i * 89 + 19) * (i + 1));
-        [cardIndices[i], cardIndices[j]] = [cardIndices[j], cardIndices[i]];
-      }
-      return GLOBAL_EVENT_CARDS[cardIndices[pos % cardIndices.length]];
+      const map = {};
+      const usedCardIds = new Set();
+
+      chosenDays.forEach((dVal, orderIdx) => {
+        // 彙整今天全場有出現的所有標籤
+        const roomTags = new Set();
+        allPlayers.forEach(p => {
+          const prof = scanDayProfile(ensurePlayerPlan(p)[dVal], dVal);
+          prof.allTags.forEach(t => roomTags.add(t));
+        });
+
+        // 篩選符合今天日期且確實命中全場內容的事件卡
+        const eligible = GLOBAL_EVENT_CARDS.filter(card => {
+          if (usedCardIds.has(card.id)) return false;
+          if (card.weekendOnly && dVal < 5) return false;
+          if (card.weekdayOrSun && dVal === 5) return false;
+          if (card.requiresAnyTag) {
+            return card.requiresAnyTag.some(reqTag => roomTags.has(reqTag));
+          }
+          return true;
+        });
+
+        // 優先從「精準命中大家填寫標籤」的事件中挑，沒有才用通用事件
+        const targeted = eligible.filter(c => c.requiresAnyTag || c.weekendOnly);
+        const pool = targeted.length > 0 && seededRandom(seed + dVal * 97 + orderIdx) < 0.72 ? targeted : eligible;
+
+        if (pool.length > 0) {
+          const picked = shuffleWithSeed(pool, seed + dVal * 131 + orderIdx * 17)[0];
+          map[dVal] = picked;
+          usedCardIds.add(picked.id);
+        }
+      });
+
+      return map;
     }
 
     function buildGlobalEventBannerHtml(ev) {
@@ -1451,56 +1675,217 @@
       `;
     }
 
-    function buildDailyDilemma(player, dayIdx, studyHours, ownHours, studyTasks, ownTasks, baseSeed, globalEvent) {
+    // 55+ 道分眾高中生日常情境題庫（嚴格依標籤出現，絕不無中生有）
+    function getTaggedDilemmaPool(tag, taskText) {
+      const t = escapeHtml(taskText || '這件事');
+      const pools = {
+        gaming: [
+          { id: 'gm1', prompt: `原本在「${t}」，遊戲好友突然連敲：「五排剛好缺你一個！打完這把就散！」`, optA: { label: `見好就收，照原定時間關機去做正事`, deltaS: +1, deltaO: -1, deltaStamina: +4, resultText: `忍住五排邀約準時收手，順手多讀了 1 小時書！` }, optB: { label: `這把一定贏！上線多打兩小時`, deltaS: 0, deltaO: +2, deltaStamina: -12, resultText: `結果連輸三場不甘心越打越晚，體力直接大耗！` } },
+          { id: 'gm2', prompt: `正在「${t}」，發現限時活動今晚到期，差一點點就能拿到大保底／免費造型！`, optA: { label: `算了不被任務綁架，先去寫功課 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -3, resultText: `戰勝遊戲日常焦慮，轉身把功課進度補起來！` }, optB: { label: `拼了！瘋狂肝任務拿到才甘心`, deltaS: 0, deltaO: +2, deltaStamina: -15, resultText: `順利領到限定獎勵超爽，但熬夜肝到快虛脫！` } },
+          { id: 'gm3', prompt: `今天「${t}」手感超背一直連敗，氣到想摔手機卻又不甘心停在連敗紀錄...`, optA: { label: `立刻止血關掉，換個腦袋去讀書 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -2, resultText: `冷靜離開戰場反而超專注，把壞心情轉成進度！` }, optB: { label: `不信邪！贏一場再下線！`, deltaS: 0, deltaO: +2, deltaStamina: -14, resultText: `為了那一勝多耗了兩小時，打完眼睛快睜不開！` } },
+          { id: 'gm4', prompt: `玩「${t}」玩到正起勁，鬧鐘突然響起提醒該去洗澡休息了！`, optA: { label: `果斷結算離隊，準時洗澡睡覺`, deltaS: 0, deltaO: 0, deltaStamina: +10, resultText: `超強自制力！成功保住隔天的滿滿電力！` }, optB: { label: `「再最後一場」默默打到半夜`, deltaS: 0, deltaO: +2, deltaStamina: -18, resultText: `打超嗨但睡覺時間大縮水，明天骨牌危機上升！` } },
+          { id: 'gm5', prompt: `剛開「${t}」就遇到超級雷隊友，同時想到明天還有小考還沒翻課本...`, optA: { label: `乾脆退 game，去把明天小考先看 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -3, resultText: `提早逃離雷隊友去翻課本，明天小考穩多了！` }, optB: { label: `換別的帳號繼續排，今天就是要玩夠`, deltaS: 0, deltaO: +1, deltaStamina: -5, resultText: `忘掉考試繼續痛快玩，享受無憂的課餘時間！` } }
+        ],
+        boardgame: [
+          { id: 'bg1', prompt: `原本排了「${t}」，但大家玩完一局意猶未盡喊著：「再加開一場大的！」`, optA: { label: `見好就收先回家收心，晚上讀 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: +2, resultText: `準時回家收心複習，娛樂跟課業都沒失守！` }, optB: { label: `奉陪到底！這場一定要翻盤！`, deltaS: 0, deltaO: +2, deltaStamina: -10, resultText: `玩到笑聲掀翻屋頂，自由時光直接加碼 2 小時！` } },
+          { id: 'bg2', prompt: `正準備「${t}」，突然發現少了一個人湊不齊最佳人數，得花時間等朋友趕來...`, optA: { label: `趁等人的空檔先背單字、寫講義 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -2, resultText: `善用零碎時間超有效率，人齊剛好接著玩！` }, optB: { label: `乾脆跟現場的人先吃零食聊八卦`, deltaS: 0, deltaO: +1, deltaStamina: +4, resultText: `邊吃邊聊超放鬆，等人的時間咻一下就過了！` } },
+          { id: 'bg3', prompt: `「${t}」玩到關鍵局，大家討論規則吵成一團，眼看時間已經超出原本規劃...`, optA: { label: `提醒大家速戰速決，準時收攤回家休息`, deltaS: 0, deltaO: 0, deltaStamina: +8, resultText: `漂亮控場準時收尾，隔天精神完全不受影響！` }, optB: { label: `越辯越熱血，順勢續攤去吃宵夜複盤！`, deltaS: 0, deltaO: +2, deltaStamina: -12, resultText: `邊吃宵夜邊複盤誰是臥底，超嗨但超晚才睡！` } },
+          { id: 'bg4', prompt: `剛結束「${t}」回到家還處在超亢奮狀態，完全靜不下心去睡覺或讀書...`, optA: { label: `洗把臉深呼吸，靜心把課業收尾 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `成功切換專注模式，進度一點都沒落後！` }, optB: { label: `繼續在群組狂傳梗圖回味剛剛那局`, deltaS: 0, deltaO: +1, deltaStamina: -6, resultText: `群組笑到停不下來，回過神又過了 1 小時！` } }
+        ],
+        videoSocial: [
+          { id: 'vs1', prompt: `正在「${t}」，演算法突然連推超魔性的 Reels / Shorts 短影音，手指完全停不下來！`, optA: { label: `立刻按鎖屏放下手機，轉去讀 1 小時書`, deltaS: +1, deltaO: -1, deltaStamina: +3, resultText: `成功逃出短影音黑洞，腦袋清爽多了！` }, optB: { label: `再滑最後三支就好...`, deltaS: 0, deltaO: +2, deltaStamina: -10, resultText: `三支變三十支，一抬頭天色全暗、眼睛超痠！` } },
+          { id: 'vs2', prompt: `看「${t}」剛好停在超吊胃口的結尾，下一集自動倒數 5 秒開始播放！`, optA: { label: `狠心按暫停，留著明天配飯再看`, deltaS: 0, deltaO: 0, deltaStamina: +8, resultText: `戰勝自動播放陷阱，準時休息保住電力！` }, optB: { label: `不管了直接連追兩集看到結局！`, deltaS: 0, deltaO: +2, deltaStamina: -16, resultText: `一次追完超爽，但熬夜追劇讓體力大扣血！` } },
+          { id: 'vs3', prompt: `原本在「${t}」，滑到別班同學發限動正在書桌前爆讀，突然一陣罪惡感湧上來...`, optA: { label: `馬上收起手機，跟著去複習 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -4, resultText: `把罪惡感化為行動，馬上補回 1 小時讀書！` }, optB: { label: `滑掉眼不見為淨，照自己步調繼續放鬆`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `心理素質超強，徹底享受放鬆不被干擾！` } },
+          { id: 'vs4', prompt: `在「${t}」時不小心點進一部 1 小時的超冷門科普長片，越看越上頭...`, optA: { label: `按「稍後觀看」，先把今天正事完成`, deltaS: +1, deltaO: -1, deltaStamina: -3, resultText: `成功把長片存進清單，先守住今天的目標！` }, optB: { label: `一路從海底生物看到外太空`, deltaS: 0, deltaO: +2, deltaStamina: -8, resultText: `學了一堆沒考的冷知識，時間悄悄噴掉 2 小時！` } },
+          { id: 'vs5', prompt: `正在「${t}」放鬆，突然發現明天要交的東西好像還沒收尾...`, optA: { label: `先停下來花 1 小時把明天進度補好`, deltaS: +1, deltaO: -1, deltaStamina: -4, resultText: `長痛不如短痛先搞定，心裡踏實多了！` }, optB: { label: `明天到學校早自習再說，今晚先快樂`, deltaS: 0, deltaO: +1, deltaStamina: +4, resultText: `把煩惱交給明天的自己，今晚開心放空！` } },
+          { id: 'vs6', prompt: `晚上「${t}」時躺在床上越滑越清醒，一轉眼已經超過原本想睡的時間！`, optA: { label: `手機丟去遠處充電，立刻關燈睡覺`, deltaS: 0, deltaO: 0, deltaStamina: +10, resultText: `果斷切斷藍光，換來一夜好眠與滿滿元氣！` }, optB: { label: `躲在棉被裡再滑最後 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: -14, resultText: `棉被裡滑超爽，但明天早起會超想哭！` } }
+        ],
+        onlineClass: [
+          { id: 'oc1', prompt: `正在上「${t}」，電腦旁邊的網頁分頁一直誘惑你切過去偷滑影片...`, optA: { label: `開全螢幕專心聽課＋抄筆記`, deltaS: +1, deltaO: 0, deltaStamina: -5, resultText: `全程零分心吸收超快，效率加乘 +1 小時！` }, optB: { label: `開 1.5 倍速放背景，自己跑去滑手機`, deltaS: -2, deltaO: +2, deltaStamina: +3, resultText: `課播完了但完全沒聽進去，讀書進度 -2 小時！` } },
+          { id: 'oc2', prompt: `看「${t}」看到一半覺得老師講太慢、眼皮越來越重快睡著了...`, optA: { label: `站起來聽課＋動手算例題提神`, deltaS: 0, deltaO: 0, deltaStamina: -7, resultText: `硬是撐完這堂課沒漏掉重點，超有毅力！` }, optB: { label: `先按暫停趴著睡覺，晚點再補看`, deltaS: -1, deltaO: +1, deltaStamina: +8, resultText: `小睡回血超舒服，但影片進度又欠了一集！` } },
+          { id: 'oc3', prompt: `上完「${t}」老師多留了幾題進階練習，但已經到了該休息的時間...`, optA: { label: `趁記憶最清楚立刻寫完，徹底搞懂`, deltaS: +1, deltaO: 0, deltaStamina: -6, resultText: `打鐵趁熱全部寫對，實力直接升級！` }, optB: { label: `先關電腦去放鬆，之後有空再寫`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `適時讓大腦下課，身心放鬆不少！` } }
+        ],
+        readingCreate: [
+          { id: 'rc1', prompt: `正在投入「${t}」，突然靈感大爆發／劇情進入最高潮，完全捨不得停下來！`, optA: { label: `做好記號準時收工，先顧好睡眠或課業`, deltaS: +1, deltaO: 0, deltaStamina: +5, resultText: `把好狀態留到下次，同時守住生活節奏！` }, optB: { label: `趁手感無敵一口氣爆肝多衝 2 小時！`, deltaS: 0, deltaO: +2, deltaStamina: -14, resultText: `創作出神作／一次看完超滿足，但體力大透支！` } },
+          { id: 'rc2', prompt: `進行「${t}」到一半突然大卡關（畫歪／寫不出下一句／剪片軟體當機），超崩潰！`, optA: { label: `先存檔放一邊，換換腦袋去讀書 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -2, resultText: `抽離出來讀點書反而冷靜下來，還多賺進度！` }, optB: { label: `不服輸硬修到滿意為止！`, deltaS: 0, deltaO: +1, deltaStamina: -10, resultText: `熬過瓶頸終於修好了，但腦細胞死了一大片！` } },
+          { id: 'rc3', prompt: `沉浸在「${t}」的世界裡太安靜舒服，差點忘了時間已經過了大半...`, optA: { label: `設好倒數計時器，時間到立刻切換正事`, deltaS: +1, deltaO: -1, deltaStamina: 0, resultText: `精準控時收放自如，兼顧了興趣與本分！` }, optB: { label: `難得這麼投入，就再多沉醉 1 小時吧`, deltaS: 0, deltaO: +1, deltaStamina: +4, resultText: `完全進入心流狀態，心靈被好好充電了！` } },
+          { id: 'rc4', prompt: `正在「${t}」，突然看到網路上超猛的大神作品／推薦書單，忍不住開始逛起來...`, optA: { label: `收藏起來當參考，專注完成手邊這一份`, deltaS: 0, deltaO: 0, deltaStamina: +2, resultText: `沒被資訊海帶偏，穩穩把自己的進度做完！` }, optB: { label: `瘋狂滑大神頁面跟留言區逛了 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: -4, resultText: `存了一堆酷點子，但自己手邊的進度停滯了！` } },
+          { id: 'rc5', prompt: `剛結束「${t}」覺得成就感滿滿，想說今天要順勢讀書還是犒賞自己？`, optA: { label: `趁專注狀態還在，順手去複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `把好專注力延續到課業上，雙倍充實！` }, optB: { label: `好好放鬆放空，享受完成後的悠閒`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `懂得犒賞自己，整個人電力回充！` } }
+        ],
+        danceMusic: [
+          { id: 'dm1', prompt: `練習「${t}」時有一段最帥的節拍／指法一直卡住，看鏡子越練越不甘心！`, optA: { label: `先錄下來明天再練，準時收工顧課業`, deltaS: +1, deltaO: -1, deltaStamina: +4, resultText: `理性收工不硬撐，晚上還多出 1 小時讀書！` }, optB: { label: `今天沒練順絕不回家！加練 2 小時！`, deltaS: 0, deltaO: +2, deltaStamina: -14, resultText: `終於跳順／彈出來爽翻天，但全身痠到爆！` } },
+          { id: 'dm2', prompt: `剛練完「${t}」全身大汗超暢快，夥伴約要不要順便拍一段短片再一起吃宵夜？`, optA: { label: `拍完照就先撤退回家洗澡讀 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: +2, resultText: `有參與到又沒熬夜，洗完澡讀書超清醒！` }, optB: { label: `走啊！拍到滿意再去吃宵夜聊爆！`, deltaS: 0, deltaO: +2, deltaStamina: -12, resultText: `拍出超炸的影片還吃超飽，熱血度 100 分！` } },
+          { id: 'dm3', prompt: `準備去「${t}」前發現今天真的好累，雙腳跟肩膀都重重的...`, optA: { label: `減量輕鬆暖身拉筋，省點力氣早點睡`, deltaS: 0, deltaO: -1, deltaStamina: +10, resultText: `懂得傾聽身體訊號，成功避開過度操勞！` }, optB: { label: `靠熱血硬撐照原本強度練爆！`, deltaS: 0, deltaO: +1, deltaStamina: -12, resultText: `燃燒魂魄練完整套，但回家瞬間倒床！` } },
+          { id: 'dm4', prompt: `在「${t}」時發現一首超洗腦的新歌，忍不住想立刻抓歌／扒舞步！`, optA: { label: `先記在清單裡，等今天功課寫完再玩`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `先苦後甘，功課寫完再聽歌更有動力！` }, optB: { label: `直接開啟循環模式瘋狂學起來！`, deltaS: 0, deltaO: +2, deltaStamina: -8, resultText: `竟然真的摸出副歌段落，成就感炸裂！` } },
+          { id: 'dm5', prompt: `「${t}」結束回到家心情超好，多巴胺滿滿的你決定接下來怎麼運用？`, optA: { label: `趁精神正好，把作業跟單字衝 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `運動／音樂活化大腦，讀書效率意外超高！` }, optB: { label: `癱在沙發上放空聽歌滑手機犒賞自己`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `徹底放鬆肌肉與神經，明天更有活力！` } }
+        ],
+        outdoorFitness: [
+          { id: 'of1', prompt: `原本排了「${t}」，到現場發現場地擠滿人／人超多，得排隊等很久！`, optA: { label: `改去安靜角落背單字或提早回家讀書`, deltaS: +1, deltaO: -1, deltaStamina: +2, resultText: `果斷止損不白等，多賺到 1 小時學習時間！` }, optB: { label: `跟朋友在旁邊聊天打鬧慢慢排`, deltaS: 0, deltaO: +1, deltaStamina: -4, resultText: `雖然沒排很久，但跟朋友聊天笑超開心！` } },
+          { id: 'of2', prompt: `進行「${t}」流完汗超舒暢，但同學問要不要多打兩場／多逛一圈再回家？`, optA: { label: `今天量夠了，準時回家洗澡吃飯`, deltaS: 0, deltaO: 0, deltaStamina: +8, resultText: `完美收尾不透支，洗完澡精神百倍！` }, optB: { label: `狀態正燙！加碼再戰 2 小時！`, deltaS: 0, deltaO: +2, deltaStamina: -14, resultText: `打超爽／逛超嗨，但回到家腳完全抬不起來！` } },
+          { id: 'of3', prompt: `準備出門「${t}」前突然覺得太陽好大／風好冷，懶惰蟲開始拉扯你...`, optA: { label: `照原定計畫動起來，出門流汗不偷懶`, deltaS: 0, deltaO: 0, deltaStamina: +4, resultText: `克服惰性動起來後，整個人神清氣爽！` }, optB: { label: `乾脆取消窩在家裡吹冷氣耍廢`, deltaS: 0, deltaO: 0, deltaStamina: +2, resultText: `躲在家裡超舒服，但也少了一次流汗的機會！` } },
+          { id: 'of4', prompt: `在「${t}」回家的路上剛好經過超香的雞排攤跟飲料店，肚子微微抗議...`, optA: { label: `忍住回家吃正餐，順便收心複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: +2, resultText: `省錢又健康，晚上讀書頭腦超清楚！` }, optB: { label: `運動完就是要補回來！買一份邊吃邊逛`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `熱騰騰雞排配飲料，幸福指數瞬間破表！` } },
+          { id: 'of5', prompt: `剛結束「${t}」回到家，身體微累但頭腦非常清醒！`, optA: { label: `趁思路清晰，去書桌前衝 1 小時功課`, deltaS: +1, deltaO: 0, deltaStamina: -5, resultText: `流汗後專注力大升，功課寫得特別順！` }, optB: { label: `直接洗個熱水澡，舒服放空到睡覺`, deltaS: 0, deltaO: +1, deltaStamina: +8, resultText: `徹底恢復肌肉疲勞，晚上秒睡超香！` } }
+        ],
+        mathSci: [
+          { id: 'ms1', prompt: `正在「${t}」，卡在一題超硬的計算題想了 20 分鐘還是算不出正解，越寫越阿雜！`, optA: { label: `把題目拍給同學討論或看詳解徹底搞懂`, deltaS: +1, deltaO: 0, deltaStamina: -6, resultText: `終於突破盲點豁然開朗，還順手多寫了幾題！` }, optB: { label: `算到懷疑人生，先蓋上課本放空 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: +5, resultText: `逃離考卷瞬間鬆一口氣，但題目還在等你！` } },
+          { id: 'ms2', prompt: `寫「${t}」寫到手感發燙、連續五題都一氣呵成算對，但已經快到休息時間！`, optA: { label: `趁熱打鐵多寫兩題收尾，再安心休息`, deltaS: +1, deltaO: 0, deltaStamina: -5, resultText: `乘勝追擊把關鍵題型全收服，信心爆棚！` }, optB: { label: `見好就收！提早 1 小時去放空犒賞自己`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `保持好心情收工，勞逸結合超愉快！` } },
+          { id: 'ms3', prompt: `準備「${t}」時，拿出手機想按計算機或查公式，通知欄卻跳出一堆訊息...`, optA: { label: `直接開勿擾，專心算完這回再回訊息`, deltaS: 0, deltaO: 0, deltaStamina: -3, resultText: `沒被訊息拉走注意力，穩穩守住進度！` }, optB: { label: `回完一個又點開另一個，聊天聊了 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: +2, resultText: `手機一拿就放不下，原本的${t}直接少 1 小時！` } },
+          { id: 'ms4', prompt: `晚上「${t}」寫到一半頭腦打結、公式全部攪在一起，眼睛開始模糊...`, optA: { label: `去洗把冷水臉、伸個懶腰撐完這回`, deltaS: 0, deltaO: 0, deltaStamina: -8, resultText: `靠意志力撐完這張卷子，毅力驚人！` }, optB: { label: `大腦過熱先關機，聽歌小歇 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: +8, resultText: `讓大腦散熱充電，體力恢復不少！` } },
+          { id: 'ms5', prompt: `剛坐下來要「${t}」，突然發現書包裡的講義忘在學校抽屜沒帶回來！`, optA: { label: `跟同學借拍題目照，自己拿白紙照算`, deltaS: 0, deltaO: 0, deltaStamina: -5, resultText: `危機處理超強，完全沒讓讀書計畫開天窗！` }, optB: { label: `天意啊！今晚乾脆直接放假休息`, deltaS: -2, deltaO: +2, deltaStamina: +6, resultText: `順理成章獲得一個清閒夜晚，但明天得趕工了！` } }
+        ],
+        memoStudy: [
+          { id: 'me1', prompt: `正在「${t}」，背到第三頁突然開始眼神放空、每個字都認識但合起來看不懂...`, optA: { label: `改用朗讀＋手寫重點，逼自己專注背完`, deltaS: +1, deltaO: 0, deltaStamina: -6, resultText: `換個方法馬上醒過來，效率反超 1 小時！` }, optB: { label: `太催眠了，先躺床滑手機醒醒腦`, deltaS: -1, deltaO: +1, deltaStamina: +4, resultText: `一躺上去就黏在床上，1 小時直接飛走！` } },
+          { id: 'me2', prompt: `準備「${t}」前，突然覺得書桌好亂、筆袋該整理，甚至想把衣櫃重新摺一遍...`, optA: { label: `識破大腦的逃避藉口，直接翻開課本`, deltaS: 0, deltaO: 0, deltaStamina: -3, resultText: `沒掉進「整理房間陷阱」，穩穩完成進度！` }, optB: { label: `先把桌面收得一塵不染再開始`, deltaS: -1, deltaO: +1, deltaStamina: -4, resultText: `桌子亮晶晶還翻到國中卡片，但少讀 1 小時！` } },
+          { id: 'me3', prompt: `晚上專心「${t}」時，客廳飄來爸媽剛買回家的鹹酥雞跟甜不辣香味！`, optA: { label: `先忍住口水，讀完這章節再去吃`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `讀完才去吃宵夜，感覺特別香又有成就感！` }, optB: { label: `趁熱吃！邊啃宵夜邊在客廳配電視`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `配電視聊開了少讀 1 小時，但心情超滿足！` } },
+          { id: 'me4', prompt: `正在「${t}」寫作業，突然覺得這個進度比想像中順，提早看懂了重點！`, optA: { label: `趁記憶清晰順便把下一課也預習起來`, deltaS: +1, deltaO: 0, deltaStamina: -5, resultText: `超前部署多賺 1 小時進度，考前不怕慌！` }, optB: { label: `既然提早搞定，剩下的時間拿來放空吧`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `懂效率也懂休息，度過超舒服的晚上！` } },
+          { id: 'me5', prompt: `剛開始「${t}」不到 15 分鐘，想起超商快到 20:00 友善時光打折，超想買甜點配書！`, optA: { label: `喝口水留在書桌前，省錢又省時間`, deltaS: 0, deltaO: 0, deltaStamina: -3, resultText: `定力十足，完全沒被甜點誘惑中斷專注！` }, optB: { label: `下樓散步衝超商搶一個打折布丁回來`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `搶到最後一個布丁超快樂，轉換心情回血！` } },
+          { id: 'me6', prompt: `在「${t}」時，手機跳出好朋友傳來的 60 秒崩潰語音，說今天遇到超瞎的事想找你講！`, optA: { label: `回他「我讀完這 1 小時馬上打給你！」`, deltaS: 0, deltaO: 0, deltaStamina: -3, resultText: `朋友很體諒，你順利讀完也陪到好友！` }, optB: { label: `立刻戴上耳機回撥，陪他吐苦水 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: 0, resultText: `少讀 1 小時但成功接住好友情緒，超講義氣！` } }
+        ],
+        socialOther: [
+          { id: 'so1', prompt: `跟大家「${t}」聊得超開心，但一轉眼時間已經比原本預計晚了半小時...`, optA: { label: `果斷跟大家道別回家，守住晚上作息`, deltaS: 0, deltaO: 0, deltaStamina: +8, resultText: `漂亮拿捏社交界線，保住隔天滿滿電力！` }, optB: { label: `氣氛這麼好再續攤逛一圈／吃個冰！`, deltaS: 0, deltaO: +2, deltaStamina: -10, resultText: `多聊了超多心事超開心，但回到家累癱！` } },
+          { id: 'so2', prompt: `原本排了「${t}」，結果對方臨時說塞車會晚到 40 分鐘...`, optA: { label: `趁空檔拿手機背單字或看重點筆記`, deltaS: +1, deltaO: -1, deltaStamina: -2, resultText: `把尷尬空檔變成學習進度，時間管理滿分！` }, optB: { label: `在附近隨便逛逛店面、聽歌放空`, deltaS: 0, deltaO: +1, deltaStamina: +4, resultText: `意外逛到不錯的小店，心情很愜意！` } },
+          { id: 'so3', prompt: `結束「${t}」回到家還不到睡覺時間，心情超好、精神也還不錯！`, optA: { label: `趁還沒太累，回書桌前複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `玩得開心也沒忘記本分，睡得特別安穩！` }, optB: { label: `繼續在群組傳今天拍的照片聊個夠`, deltaS: 0, deltaO: +1, deltaStamina: -4, resultText: `回味今天超歡樂，度過滿滿溫度的夜晚！` } },
+          { id: 'so4', prompt: `準備去「${t}」時，突然覺得今天社交電量有點低、好想安靜獨處...`, optA: { label: `禮貌提早離開回家，留點時間整理課業與休息`, deltaS: +1, deltaO: -1, deltaStamina: +6, resultText: `照顧好自己的社交電量，還順手讀了 1 小時！` }, optB: { label: `還是全程待好待滿，陪大家笑到最後`, deltaS: 0, deltaO: +1, deltaStamina: -8, resultText: `很有義氣陪完大家，但回家需要大力充電！` } }
+        ],
+        restChill: [
+          { id: 'rc_1', prompt: `今天排了「${t}」，睡飽醒來看到窗外金色晚霞超美，頭腦清楚到睡不著...`, optA: { label: `趁最清醒的時候，去書桌讀 1 小時書`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `睡飽讀書效率翻倍，1 小時抵平常 2 小時！` }, optB: { label: `出門散步吹風順便買杯喜歡的飲料`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `傍晚散步超療癒，心情直接升天！` } },
+          { id: 'rc_2', prompt: `在「${t}」時電力 100% 滿格，同學突然密你求救問功課怎麼寫...`, optA: { label: `翻課本研究教他，自己順便複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `化身學霸救星，順便把觀念徹底打通！` }, optB: { label: `回他「我也陣亡」，然後一起聊起閒天`, deltaS: 0, deltaO: +1, deltaStamina: +2, resultText: `雖然沒算出來，但兩人線上聊得超開心！` } },
+          { id: 'rc_3', prompt: `原本打算在「${t}」徹底放空，但休息夠了全身充滿電力，好想找點事動一動！`, optA: { label: `起身把這週筆記整理完＋讀書 2 小時`, deltaS: +2, deltaO: 0, deltaStamina: -8, resultText: `滿血效率驚人，一口氣超前 2 小時進度！` }, optB: { label: `去拉筋散步或做自己喜歡的興趣 2 小時`, deltaS: 0, deltaO: +2, deltaStamina: -4, resultText: `把滿滿電力拿來充實生活，整個人超神清氣爽！` } },
+          { id: 'rc_4', prompt: `「${t}」到一半，家人問沒事做的你要不要一起去大賣場採購、順便挑零食？`, optA: { label: `請家人代買，自己留在家安靜讀 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `零食到手又多讀 1 小時，雙贏！` }, optB: { label: `跟著去賣場逛一圈挑愛吃的點心！`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `滿載而歸還吃到霜淇淋，超幸福！` } },
+          { id: 'rc_5', prompt: `今天過得很悠哉，睡前看著明天的課表，你想再做件小事收尾？`, optA: { label: `花 1 小時預習明天重點並把書包收好`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `做好準備安心入睡，明天不怕手忙腳亂！` }, optB: { label: `戴上耳機聽歌放空 1 小時再睡`, deltaS: 0, deltaO: +1, deltaStamina: +2, resultText: `在喜歡的旋律裡悠哉結束這一天。` } }
+        ],
+        universal: [
+          { id: 'un1', prompt: `剛準備開始今天原本排的「${t}」，家人臨時請你幫忙倒垃圾、曬衣服跟去巷口跑腿...`, optA: { label: `幫完忙立刻收心，照計畫把進度補上`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `光速做完家事也沒耽誤進度，爸媽超讚嘆！` }, optB: { label: `忙完覺得好累，順勢躺平休息 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `幫完家事犒賞自己喘口氣，電力回升！` } },
+          { id: 'un2', prompt: `傍晚天氣剛剛好，你在進行「${t}」時突然很想出門買杯手搖飲散個步...`, optA: { label: `喝口水先把手邊的事做到一段落再說`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `專注守住原本步調，執行力滿分！` }, optB: { label: `出門買杯最愛飲料吹風放空 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `吹風喝飲料超療癒，壓力瞬間清零！` } },
+          { id: 'un3', prompt: `進行「${t}」到一半，客廳傳來爸媽買披薩／鹹酥雞回來叫大家一起吃的聲音！`, optA: { label: `吃完兩口補充能量就回到原本進度`, deltaS: +1, deltaO: 0, deltaStamina: +4, resultText: `吃飽喝足能量滿格，效率直接加分！` }, optB: { label: `跟家人聊開，索性一起看電視放空 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `難得跟家人輕鬆聊天，心裡暖暖的！` } },
+          { id: 'un4', prompt: `晚上做「${t}」時，好友突然打來問候並分享今天發生的超荒謬趣事...`, optA: { label: `聊 5 分鐘約好改天再細講，先守住作息`, deltaS: 0, deltaO: 0, deltaStamina: +4, resultText: `有顧到友情也沒讓行程大延誤，節奏超穩！` }, optB: { label: `一聊停不下來，直接講電話大笑 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: +4, resultText: `笑到肚子痛超紓壓，但原本計畫少 1 小時！` } },
+          { id: 'un5', prompt: `進行「${t}」時鬧鐘響起提醒該去洗澡收尾了，但你感覺還意猶未盡...`, optA: { label: `果斷照鬧鐘去洗澡，把時間留給睡眠`, deltaS: 0, deltaO: 0, deltaStamina: +9, resultText: `準時收尾讓明天精神滿點！` }, optB: { label: `再多給自己 1 小時慢慢收尾`, deltaS: 0, deltaO: +1, deltaStamina: -10, resultText: `多享受到 1 小時，但晚睡偷偷扣了一點電力！` } },
+          { id: 'un6', prompt: `今天在「${t}」之間突然空出一段小空檔，你想怎麼利用？`, optA: { label: `順手翻開講義／筆記複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `把握零碎空檔，默默比別人多前進一點！` }, optB: { label: `閉眼聽歌放空、什麼都不想 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: +7, resultText: `讓大腦徹底放假，身心瞬間回血！` } }
+        ]
+      };
+      return pools[tag] || pools.universal;
+    }
+
+    // 三層優先動態選題：1.全場特定事件／斷網直擊 → 2.跨玩家真實填寫連動 → 3.精準標籤分眾題庫 → 4.萬用生活題
+    function buildDynamicDilemma(player, dayIdx, m, dayProfile, allPlayers, baseSeed, globalEvent, usedIds) {
+      const pHash = player.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      const daySeed = (baseSeed || 12345) + pHash * 29 + dayIdx * 97;
+
+      // 【優先 0：全場統一事件考題】
       if (globalEvent && globalEvent.id === 'birthday') {
         return {
-          prompt: `🎂 死黨突然在群組喊今晚慶生吃飯唱歌，大家都在問你要不要來！`,
-          optA: { label: `婉拒說下次補請，先守住計畫`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `忍痛守住原本安排，傳了滿滿祝福給壽星！` },
-          optB: { label: `講義氣直接衝去慶生！`, deltaS: -2, deltaO: +2, deltaStamina: -10, resultText: `跟大家唱到燒聲笑翻天，友情滿點但消耗不少時間！` }
+          id: `ge_bday_${dayIdx}`,
+          prompt: `🎂 共同好友在群組喊今晚臨時慶生吃飯唱歌，大家都在問你要不要來！`,
+          optA: { label: `婉拒說下次補請，先守住原本計畫`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `忍痛守住原本安排，傳了滿滿祝福給壽星！` },
+          optB: { label: `講義氣直接衝去慶生嗨翻！`, deltaS: -2, deltaO: +2, deltaStamina: -10, resultText: `跟大家唱到燒聲笑翻天，友情滿點但消耗不少時間！` }
+        };
+      }
+      if (globalEvent && globalEvent.id === 'pop_quiz') {
+        const curTask = escapeHtml(m.ownTasks[0] || m.studyTasks[0] || '原定計畫');
+        return {
+          id: `ge_quiz_${dayIdx}`,
+          prompt: `📢 班群突然公告「明天第一節加考小考」！你原本安排了「${curTask}」，怎麼辦？`,
+          optA: { label: `立刻調整節奏，多擠出 1 小時惡補小考`, deltaS: +1, deltaO: -1, deltaStamina: -6, resultText: `即時反應把考試範圍掃過一遍，明天穩穩過關！` },
+          optB: { label: `不管了明天靠直覺，照原本輕鬆步調過`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `佛系應戰保住了今晚好心情，明天自求多福！` }
+        };
+      }
+      if (globalEvent && globalEvent.id === 'group_gossip') {
+        const curTask = escapeHtml(m.studyTasks[0] || m.ownTasks[0] || '手邊的事');
+        return {
+          id: `ge_gossip_${dayIdx}`,
+          prompt: `📱 班群突然爆大八卦 99+ 訊息狂震！正在做「${curTask}」的你忍不住瞄了一眼...`,
+          optA: { label: `群組開靜音，先把手邊的事做完再看`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `抵抗吃瓜誘惑超專心，進度完全沒被拖累！` },
+          optB: { label: `立刻點進去爬樓＋跟大家一起吃瓜 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: +2, resultText: `八卦全部跟上超精采，但原本時間噴掉 1 小時！` }
         };
       }
 
-      const pHash = player.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-      const playerSeed = (baseSeed || 12345) + pHash * 17;
-      const sTask = escapeHtml(studyTasks[0] || '讀書');
-      const oTask = escapeHtml(ownTasks[0] || '打手遊');
+      // 【優先 1：Wi-Fi 斷線直擊滑影片／手遊／線上課（無 Wi-Fi 不能使用）】
+      if (globalEvent && globalEvent.id === 'outage' && dayProfile.allTags.has('needsWifi')) {
+        const wifiTask = escapeHtml((dayProfile.tagTasks.needsWifi && dayProfile.tagTasks.needsWifi[0]) || '線上活動');
+        if (dayProfile.allTags.has('onlineClass')) {
+          return {
+            id: `ge_wifi_oc_${dayIdx}`,
+            prompt: `🛜 家裡 Wi-Fi 斷線，你的「${wifiTask}」畫面完全轉圈卡死不能上課！`,
+            optA: { label: `改拿紙本課本與講義自己複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `臨機應變改看紙本，讀書進度完全沒浪費！` },
+            optB: { label: `沒網路剛好放假，去客廳放空聊天`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `意外賺到一場斷網休息，身心放鬆不少！` }
+          };
+        }
+        return {
+          id: `ge_wifi_ent_${dayIdx}`,
+          prompt: `🛜 家裡 Wi-Fi 掛了，原本排的「${wifiTask}」完全無法使用！這段時間怎麼辦？`,
+          optA: { label: `乾脆放下手機，趁機安靜讀書或早睡`, deltaS: +1, deltaO: -1, deltaStamina: +6, resultText: `沒網路反而超專心，意外把讀書跟電力都補回來！` },
+          optB: { label: `跑去超商蹭免費 Wi-Fi 或硬開熱點繼續用`, deltaS: 0, deltaO: +1, deltaStamina: -8, resultText: `為了連線到處奔波，時間跟體力都多花了不少！` }
+        };
+      }
 
-      const studyDilemmas = [
-        { prompt: `正要開始「${sTask}」，朋友密你：「打手遊剛好四缺一，打一場就散！」`, optA: { label: `說在忙，手機丟旁邊繼續${sTask}`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `成功忍住揪團，穩穩完成${sTask}！` }, optB: { label: `只打一場馬上回來！`, deltaS: -2, deltaO: +2, deltaStamina: -5, resultText: `結果一場接一場多玩兩小時，${sTask}直接掰掰！` } },
-        { prompt: `寫「${sTask}」寫到一半拿手機查單字，不小心手滑點到 Reels / Shorts 短影音...`, optA: { label: `立刻關掉 App，改開專注模式`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `即時煞車超專心，多完成 1 小時份量！` }, optB: { label: `看兩支放鬆一下再繼續`, deltaS: -1, deltaO: +1, deltaStamina: +2, resultText: `兩支變二十支，一回神 1 小時直接蒸發！` } },
-        { prompt: `晚上在書桌前「${sTask}」，爸媽剛好買了超香的鹹酥雞跟甜不辣放客廳！`, optA: { label: `先忍住，等讀完這段再去吃`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `守住進度才去吃宵夜，吃起來超有成就感！` }, optB: { label: `趁熱吃！邊啃鹹酥雞邊配電視`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `配電視聊開了少讀 1 小時，但心情跟體力回滿！` } },
-        { prompt: `剛翻開課本準備「${sTask}」，追的動漫／漫畫跳出「最新一話已更新」通知！`, optA: { label: `先不點開，當作讀完後的獎勵`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `為了看更新寫超快，效率多衝 1 小時！` }, optB: { label: `先看 15 分鐘免得明天被劇透`, deltaS: -1, deltaO: +1, deltaStamina: +4, resultText: `看完還順便刷留言討論，不知不覺過了 1 小時！` } },
-        { prompt: `正要「${sTask}」，突然覺得書桌好亂、鉛筆盒也該清一下，超想順便整理房間...`, optA: { label: `別找藉口了，雜物推旁邊直接讀`, deltaS: 0, deltaO: 0, deltaStamina: -3, resultText: `沒掉進「整理房間逃避陷阱」，順利完成進度！` }, optB: { label: `先花時間把書桌整理乾淨再說`, deltaS: -1, deltaO: +1, deltaStamina: -4, resultText: `桌子變超整齊還翻到舊卡片，但少讀 1 小時！` } },
-        { prompt: `好朋友傳訊息說今天心情超差，想找你講電話吐苦水，但你正要「${sTask}」...`, optA: { label: `先溫柔跟他說 1 小時後馬上打給他`, deltaS: 0, deltaO: 0, deltaStamina: -3, resultText: `好友能體諒，你順利讀完也安慰到對方！` }, optB: { label: `馬上打過去陪他聊 1 小時`, deltaS: -1, deltaO: +1, deltaStamina: 0, resultText: `少讀 1 小時但接住了好友的情緒，超講義氣！` } },
-        { prompt: `「${sTask}」卡在一題超難題想了 20 分鐘還是算不出來，越寫越煩躁...`, optA: { label: `拍起來問同學或找解法把它搞懂`, deltaS: +1, deltaO: 0, deltaStamina: -6, resultText: `終於搞懂關鍵觀念，順手多寫了幾題！` }, optB: { label: `好煩喔，先躺床滑手機放空一下`, deltaS: -1, deltaO: +1, deltaStamina: +5, resultText: `一躺就黏在床上滑了 1 小時，壓力小了但進度落後！` } },
-        { prompt: `放學回家剛準備「${sTask}」，發現超商快到 20:00 友善時光打折，超想去買點心！`, optA: { label: `待在書桌前喝水撐住，別亂跑`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `省下時間跟零用錢，穩穩守住進度！` }, optB: { label: `衝去超商逛一圈買甜點回來吃`, deltaS: -1, deltaO: +1, deltaStamina: +6, resultText: `買到打折布丁超開心，散步轉換心情回血！` } }
+      // 【優先 2：多人跨玩家「真實填寫內容」連動題（約 28% 機率觸發，100% 來自現場同學）】
+      if (!IS_SOLO_MODE && allPlayers.length >= 2 && seededRandom(daySeed + 313) < 0.28) {
+        const peers = shuffleWithSeed(allPlayers.filter(o => o.id !== player.id), daySeed + 19);
+        for (const peer of peers) {
+          const peerProf = scanDayProfile(ensurePlayerPlan(peer)[dayIdx], dayIdx);
+          const peerInviteSlot = peerProf.taggedSlots.find(s =>
+            s.text && s.cat !== 'sleep' && s.cat !== 'study' &&
+            !(globalEvent && globalEvent.id === 'outage' && s.tags.has('needsWifi'))
+          );
+          if (peerInviteSlot) {
+            const pName = escapeHtml(peer.name);
+            const pAct = escapeHtml(peerInviteSlot.text);
+            const myAct = escapeHtml(m.studyTasks[0] || m.ownTasks[0] || '原本的行程');
+            const crossId = `cross_${dayIdx}_${peer.id}`;
+            if (!usedIds.has(crossId)) {
+              usedIds.add(crossId);
+              if (m.studyHours > 0) {
+                return {
+                  id: crossId,
+                  prompt: `🤝 你正在「${myAct}」，結果【${pName}】傳訊息說今天要去「${pAct}」，問你要不要一起？`,
+                  optA: { label: `跟${pName}說下次再約，先把${myAct}顧好`, deltaS: 0, deltaO: 0, deltaStamina: -4, resultText: `守住原則沒跟去，穩穩完成原本的${myAct}！` },
+                  optB: { label: `跟${pName}一起去「${pAct}」啦！`, deltaS: -1, deltaO: +2, deltaStamina: -2, resultText: `直接拋下書本跟${pName}揪團「${pAct}」，超歡樂但進度落後！` }
+                };
+              }
+              return {
+                id: crossId,
+                prompt: `🤝 你原本排了「${myAct}」，剛好看到【${pName}】今天也排了「${pAct}」，揪你順路一起！`,
+                optA: { label: `先照自己步調並抽空讀 1 小時書`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `保持自己節奏又多賺 1 小時讀書，超穩！` },
+                optB: { label: `太巧了吧！直接跟${pName}一起「${pAct}」`, deltaS: 0, deltaO: +2, deltaStamina: -4, resultText: `跟${pName}臨時合體「${pAct}」，度過超嗨的課餘時光！` }
+              };
+            }
+          }
+        }
+      }
+
+      // 【優先 3：依該玩家今日實際掃描出的標籤，只從「真的有寫」的分眾題庫挑題】
+      // 嚴格排除沒寫到的項目（例如沒寫手遊絕不出 gaming、沒寫桌遊絕不出 boardgame）
+      const tagPriorityOrder = [
+        'gaming', 'boardgame', 'videoSocial', 'onlineClass', 'readingCreate',
+        'danceMusic', 'outdoor', 'fitness', 'mathSci', 'memoStudy', 'socialOther', 'restChill'
       ];
 
-      const ownDilemmas = [
-        { prompt: `正在爽玩「${oTask}」，發現手遊限時活動今晚截止，差一點點就能領完獎勵！`, optA: { label: `算了不強求，去把作業先寫 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -4, resultText: `沒被遊戲任務綁架，轉身補了 1 小時讀書！` }, optB: { label: `拼了！狂肝任務領完獎勵才甘心`, deltaS: 0, deltaO: +2, deltaStamina: -15, resultText: `順利領到獎勵超爽，但肝到太晚體力大耗！` } },
-        { prompt: `開心「${oTask}」到一半，滑 IG 看到同班同學發限動正在圖書館苦讀，突然有點焦慮...`, optA: { label: `被刺激到了，馬上收心去讀 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -4, resultText: `化焦慮為動力，立刻補回 1 小時進度！` }, optB: { label: `滑掉不看，照自己的步調繼續放鬆`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `心態超穩，不被別人影響開開心心放鬆！` } },
-        { prompt: `原本在「${oTask}」，朋友突然問要不要出門買手搖飲順便去逛夜市走走？`, optA: { label: `今天先在家省錢，順便讀 1 小時書`, deltaS: +1, deltaO: -1, deltaStamina: -3, resultText: `留在家默默多讀 1 小時，荷包跟進度都保住！` }, optB: { label: `走啊！跟朋友出門晃晃吃宵夜`, deltaS: 0, deltaO: +2, deltaStamina: -8, resultText: `跟朋友逛超開心聊一堆，自由時光 +2h！` } },
-        { prompt: `準備「${oTask}」時，家人請你先幫忙倒垃圾、曬衣服跟去巷口買個東西...`, optA: { label: `幫完忙順勢坐書桌前讀 1 小時書`, deltaS: +1, deltaO: -1, deltaStamina: -4, resultText: `做完家事心很靜，順手補了 1 小時書！` }, optB: { label: `火速搞定家事，回來把玩樂補回來`, deltaS: 0, deltaO: +1, deltaStamina: -4, resultText: `神速完成家事，安心享受屬於自己的時光！` } },
-        { prompt: `今天「${oTask}」超不順（手遊連敗／練舞一直卡拍），越玩越不甘心！`, optA: { label: `先停手換個心情，去翻書 1 小時`, deltaS: +1, deltaO: -1, deltaStamina: -3, resultText: `冷靜後去讀書反而超專注，成功止血！` }, optB: { label: `不信邪！再拼到成功才准收工`, deltaS: 0, deltaO: +2, deltaStamina: -12, resultText: `終於扳回一城，但時間跟體力多燒了一大截！` } },
-        { prompt: `晚上「${oTask}」正到高潮，手機鬧鐘響起提醒該去洗澡睡覺了...`, optA: { label: `果斷關掉去洗澡，準時上床睡覺`, deltaS: 0, deltaO: 0, deltaStamina: +10, resultText: `神級自制力！保住了明天的滿滿電力！` }, optB: { label: `「再一下下就好」默默又多滑 2 小時`, deltaS: 0, deltaO: +2, deltaStamina: -18, resultText: `熬夜爽完了，但明天起床可能會超想哭！` } },
-        { prompt: `正在「${oTask}」，家裡客廳突然傳來歡笑聲，爸媽買了披薩叫你出來一起邊吃邊聊！`, optA: { label: `吃飽後精神大好，回房多讀 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: +4, resultText: `吃飽喝足效率超高，溫馨跟進度兩邊兼顧！` }, optB: { label: `跟家人聊開一起在客廳看片 2 小時`, deltaS: 0, deltaO: +2, deltaStamina: +6, resultText: `難得的家庭放鬆時光，整個人充飽電！` } },
-        { prompt: `滑手機看到一段超帥的練舞／吉他／剪片教學，覺得好像不難、手超癢想立刻試！`, optA: { label: `先按收藏，把今天的功課先讀 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `先把正事搞定再學新東西，節奏很穩！` }, optB: { label: `馬上跟著影片練起來研究 2 小時`, deltaS: 0, deltaO: +2, deltaStamina: -8, resultText: `真的練會一小段超有成就感！` } }
-      ];
+      const matchedCandidates = [];
+      tagPriorityOrder.forEach(tag => {
+        if (!dayProfile.allTags.has(tag)) return;
+        // 斷網日不出需要 Wi-Fi 的一般連線題
+        if (globalEvent && globalEvent.id === 'outage' && (tag === 'gaming' || tag === 'videoSocial' || tag === 'onlineClass')) return;
 
-      const freeDilemmas = [
-        { prompt: `今天排了滿滿補眠，下午醒來看到窗外天空超藍、晚霞很美，精神好到睡不著...`, optA: { label: `趁頭腦最清醒，去書桌讀 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `睡飽讀書超順，1 小時抵平常 2 小時！` }, optB: { label: `出門散步買杯飲料吹吹風`, deltaS: 0, deltaO: +1, deltaStamina: +6, resultText: `散步吹風超舒服，心情直接滿分！` } },
-        { prompt: `睡超飽起床電力滿格，同學突然傳訊息問你某題功課怎麼算...`, optA: { label: `翻課本研究教他，順便複習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -4, resultText: `教會同學順便自己也融會貫通！` }, optB: { label: `回他我也不會，順勢約他打手遊`, deltaS: 0, deltaO: +1, deltaStamina: 0, resultText: `兩個人一起放棄算題開打手遊笑翻！` } },
-        { prompt: `原本打算整天賴床，但睡飽後全身充滿電力，在床上滾來滾去好想動一動...`, optA: { label: `起來把這週筆記整理完＋讀書 2 小時`, deltaS: +2, deltaO: 0, deltaStamina: -8, resultText: `滿血效率驚人，一口氣超前 2 小時進度！` }, optB: { label: `換運動服去跳舞／打球流汗 2 小時`, deltaS: 0, deltaO: +2, deltaStamina: -6, resultText: `大汗淋漓超暢快，晚上會更好睡！` } },
-        { prompt: `外面下起毛毛雨，窩在房間沒排什麼事，突然想找點事情來配雨聲...`, optA: { label: `泡杯熱飲配雨聲背單字 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `雨聲超好專心，單字背得飛快！` }, optB: { label: `蓋著棉被看一部動畫電影 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `超幸福的雨天被窩電影院！` } },
-        { prompt: `家人要去大賣場採購，問沒事做的你要不要一起去順便挑零食？`, optA: { label: `請家人代買，自己留在家讀 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `零食到手又多讀了 1 小時，超賺！` }, optB: { label: `跟去賣場狂挑愛吃的零食＋吃冰`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `滿載而歸超開心！` } },
-        { prompt: `在房間休息發呆時，桌上擺著想看的書，手機也剛好跳出手遊新版本更新完成...`, optA: { label: `先靜下心看書學習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `意外看得很入迷，收穫滿滿！` }, optB: { label: `搶先登入體驗新版本 1 小時`, deltaS: 0, deltaO: +1, deltaStamina: 0, resultText: `體驗新改版玩得超痛快！` } },
-        { prompt: `放學回家時間很充裕，經過書局跟常喝的飲料店...`, optA: { label: `走進書局看參考書、自習 1 小時`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `書局氣氛很好，安靜讀進不少內容！` }, optB: { label: `買杯最愛的飲料邊聽歌邊散步 1h`, deltaS: 0, deltaO: +1, deltaStamina: +5, resultText: `喝著飲料散步放空，壓力全散！` } },
-        { prompt: `今天過得非常悠哉，睡前看著明天的行程，你想再做件小事收尾？`, optA: { label: `花 1 小時預習明天課程並整理書包`, deltaS: +1, deltaO: 0, deltaStamina: -3, resultText: `做好準備安心入睡，明天不怕手忙腳亂！` }, optB: { label: `戴上耳機聽歌滑手機 1 小時再睡`, deltaS: 0, deltaO: +1, deltaStamina: -2, resultText: `在歌聲中悠哉結束這一天。` } }
-      ];
+        const poolTag = (tag === 'outdoor' || tag === 'fitness') ? 'outdoorFitness' : tag;
+        const sampleTask = (dayProfile.tagTasks[tag] && dayProfile.tagTasks[tag][0]) || m.studyTasks[0] || m.ownTasks[0] || '';
+        const items = getTaggedDilemmaPool(poolTag, sampleTask);
+        items.forEach(it => {
+          if (!usedIds.has(it.id)) matchedCandidates.push(it);
+        });
+      });
 
-      if (studyHours === 0 && ownHours === 0) return freeDilemmas[pickNonRepeatingIndex(dayIdx, freeDilemmas.length, playerSeed + 303)];
-      if (studyHours >= ownHours) return studyDilemmas[pickNonRepeatingIndex(dayIdx, studyDilemmas.length, playerSeed + 101)];
-      return ownDilemmas[pickNonRepeatingIndex(dayIdx, ownDilemmas.length, playerSeed + 202)];
+      if (matchedCandidates.length > 0) {
+        const picked = shuffleWithSeed(matchedCandidates, daySeed)[0];
+        usedIds.add(picked.id);
+        return picked;
+      }
+
+      // 【優先 4：萬用安全兜底（學生填自創詞或題目已抽完時，保證自然不違和）】
+      const fallbackTask = m.studyTasks[0] || m.ownTasks[0] || '原定計畫';
+      const uniPool = getTaggedDilemmaPool('universal', fallbackTask).filter(it => !usedIds.has(it.id));
+      const finalPick = (uniPool.length > 0 ? shuffleWithSeed(uniPool, daySeed)[0] : getTaggedDilemmaPool('universal', fallbackTask)[dayIdx % 6]);
+      usedIds.add(finalPick.id);
+      return finalPick;
     }
 
     function simulatePlayerWeek(player, allPlayers, baseSeed) {
@@ -1508,7 +1893,10 @@
       const choices = (state.simState && state.simState.choices) || {};
       const revealed = (state.simState && state.simState.revealed) || {};
       const activeDays = getActiveDaysList();
+      const globalEventsMap = computeWeeklyGlobalEvents(allPlayers, baseSeed, activeDays);
+
       const results = [];
+      const usedDilemmaIds = new Set();
       let dominoDebt = 0;
 
       const othersTasksByDay = {};
@@ -1523,45 +1911,95 @@
 
       for (let d = 0; d < 7; d++) {
         const m = computeDayMetrics(daysPlan[d], d);
+        const dayProfile = scanDayProfile(daysPlan[d], d);
         const startStamina = Math.max(15, Math.min(100, 100 - dominoDebt));
         const triggeredDomino = dominoDebt >= 20;
         const isPlayDay = activeDays.includes(d);
-        const globalEvent = isPlayDay ? getGlobalEventForDay(d, baseSeed, activeDays) : null;
+        const globalEvent = isPlayDay ? (globalEventsMap[d] || null) : null;
 
         let effectiveStudy = m.studyHours, effectiveOwn = m.ownHours, dayStaminaDelta = m.deltaStamina, lostByDomino = 0;
         const logs = [];
 
+        // 1. 精準連動全場意外卡（依玩家真實填寫的標籤決定衝擊）
         if (globalEvent) {
-          if (globalEvent.id === 'rain') {
-            if (m.hobbyHours > 0 || m.socialHours > 0) {
-              effectiveOwn = Math.max(0, effectiveOwn - 1); dayStaminaDelta -= 6;
-              logs.push({ type: 'bad', text: `🌧️ 大雷雨打亂你的外出／運動計畫，淋濕超累！` });
+          if (globalEvent.id === 'outage') {
+            if (dayProfile.allTags.has('needsWifi')) {
+              const wifiAct = escapeHtml((dayProfile.tagTasks.needsWifi && dayProfile.tagTasks.needsWifi[0]) || '上網活動');
+              if (dayProfile.allTags.has('onlineClass')) {
+                effectiveStudy = Math.max(0, effectiveStudy - 1);
+                logs.push({ type: 'bad', text: `🛜 沒有 Wi-Fi，你的「${wifiAct}」直接卡死中斷（讀書 -1h）！` });
+              } else {
+                effectiveOwn = Math.max(0, effectiveOwn - 1);
+                effectiveStudy += 1;
+                logs.push({ type: 'choice', text: `🛜 沒有 Wi-Fi，「${wifiAct}」完全不能用！被迫離線翻書 1 小時！` });
+              }
+            } else {
+              dayStaminaDelta += 4;
+              logs.push({ type: 'good', text: `🛜 全區大斷網！你今天的安排都不靠 Wi-Fi，完美免疫不受影響！` });
+            }
+          } else if (globalEvent.id === 'rain') {
+            if (dayProfile.allTags.has('outdoor')) {
+              const outAct = escapeHtml((dayProfile.tagTasks.outdoor && dayProfile.tagTasks.outdoor[0]) || '外出行程');
+              effectiveOwn = Math.max(0, effectiveOwn - 1);
+              dayStaminaDelta -= 6;
+              logs.push({ type: 'bad', text: `🌧️ 大雷雨直擊你的「${outAct}」，淋雨折騰又少 1 小時！` });
             } else {
               dayStaminaDelta += 5;
-              logs.push({ type: 'good', text: `🌧️ 外面下大雨，待在室內讀書休息意外超舒服！` });
+              logs.push({ type: 'good', text: `🌧️ 外面下大雨，幸好你原本就待在室內，超舒服！` });
             }
-          } else if (globalEvent.id === 'outage') {
-            if (m.funHours > 0) {
-              effectiveOwn = Math.max(0, effectiveOwn - 1); effectiveStudy += 1;
-              logs.push({ type: 'choice', text: `🛜 Wi-Fi 斷線無法打手遊追劇，只好認命翻開書本 1 小時！` });
+          } else if (globalEvent.id === 'power_cut') {
+            if (dayProfile.allTags.has('needsPower')) {
+              dayStaminaDelta -= 5;
+              logs.push({ type: 'choice', text: `⚡ 社區跳電 40 分鐘打斷你的燈光與 3C 進度，只好先趁黑休息！` });
             } else {
-              logs.push({ type: 'good', text: `🛜 家裡大斷網！幸好你今天沒靠網路耍廢，完全沒受影響！` });
+              dayStaminaDelta += 4;
+              logs.push({ type: 'good', text: `⚡ 社區短暫跳電，完全不影響你今天的步調！` });
             }
           } else if (globalEvent.id === 'free_window') {
             dayStaminaDelta += 10;
-            if (m.studyHours > 0) { effectiveStudy += 1; logs.push({ type: 'good', text: `🎁 臨時停課多出空檔！精神回血，讀書效率額外 +1h！` }); }
-            else logs.push({ type: 'good', text: `🎁 臨時停課多出空檔！壓力瞬間釋放，電力大幅回充！` });
+            if (m.studyHours > 0) {
+              effectiveStudy += 1;
+              logs.push({ type: 'good', text: `🎁 臨時停課多出黃金空檔！電力回充、讀書效率額外 +1h！` });
+            } else {
+              logs.push({ type: 'good', text: `🎁 臨時停課多出黃金空檔！壓力瞬間釋放，電力大幅回充！` });
+            }
+          } else if (globalEvent.id === 'pop_quiz') {
+            if (m.studyHours >= 2) {
+              dayStaminaDelta += 4;
+              logs.push({ type: 'good', text: `📢 明天加考小考！好險你今天原本就排了讀書，一點都不慌！` });
+            } else {
+              dayStaminaDelta -= 4;
+              logs.push({ type: 'bad', text: `📢 明天加考小考！你今天讀書排好少，壓力瞬間拉高！` });
+            }
           } else if (globalEvent.id === 'bogo_tea') {
-            if (m.skippedMeals === 0) { dayStaminaDelta += 10; logs.push({ type: 'good', text: `🧋 準時吃飯又喝到買一送一手搖飲，元氣滿滿！` }); }
-            else { dayStaminaDelta += 4; logs.push({ type: 'choice', text: `🧋 雖然少吃了正餐，但買一送一飲料稍微解了一點餓！` }); }
+            if (m.skippedMeals === 0) {
+              dayStaminaDelta += 10;
+              logs.push({ type: 'good', text: `🧋 準時吃飯又喝到買一送一手搖飲，元氣瞬間滿格！` });
+            } else {
+              dayStaminaDelta += 4;
+              logs.push({ type: 'choice', text: `🧋 雖然少吃正餐，但買一送一飲料稍微撫慰了肚子！` });
+            }
           } else if (globalEvent.id === 'cold_front') {
-            if (m.sleepHours >= 8) { dayStaminaDelta += 4; logs.push({ type: 'good', text: `🥶 傍晚寒流來襲，但你睡得夠飽精神依然滿格！` }); }
-            else { dayStaminaDelta -= 8; logs.push({ type: 'bad', text: `🥶 天氣變超冷又沒睡飽，晚上一直狂打哈欠！` }); }
+            if (m.sleepHours >= 8) {
+              dayStaminaDelta += 4;
+              logs.push({ type: 'good', text: `🥶 傍晚寒流來襲，但你睡得夠飽精神依然滿格！` });
+            } else {
+              dayStaminaDelta -= 8;
+              logs.push({ type: 'bad', text: `🥶 天氣驟冷又沒睡飽，晚上狂打哈欠超想鑽被窩！` });
+            }
+          } else if (globalEvent.id === 'family_visit') {
+            effectiveOwn = Math.max(0, effectiveOwn - 1);
+            dayStaminaDelta -= 5;
+            logs.push({ type: 'choice', text: `🧹 家裡臨時大掃除＋招待親戚，幫忙消耗了 1 小時自由時間！` });
           }
         }
 
-        if (m.skippedMeals > 0) logs.push({ type: 'bad', text: `🍽️ 今天少吃了 ${m.skippedMeals} 餐正餐，肚子餓到沒力氣專心！` });
+        // 2. 漏吃正餐提醒
+        if (m.skippedMeals > 0) {
+          logs.push({ type: 'bad', text: `🍽️ 今天少吃了 ${m.skippedMeals} 餐正餐，肚子餓到沒力氣專心！` });
+        }
 
+        // 3. 體力骨牌效應
         if (triggeredDomino) {
           let penalty = 2;
           const lostStudy = Math.min(penalty, effectiveStudy); effectiveStudy -= lostStudy; penalty -= lostStudy;
@@ -1573,6 +2011,7 @@
           });
         }
 
+        // 4. 多人同儕巧遇
         if (!IS_SOLO_MODE && isPlayDay) {
           const myTasks = [...m.ownTasks, ...m.studyTasks].filter(Boolean);
           let matched = null;
@@ -1585,7 +2024,8 @@
           if (matched) logs.push({ type: 'good', text: `🤝 跟 ${escapeHtml(matched.name)} 剛好都在「${escapeHtml(matched.task)}」，揪團成功！` });
         }
 
-        const dilemma = buildDailyDilemma(player, d, m.studyHours, m.ownHours, m.studyTasks, m.ownTasks, baseSeed, globalEvent);
+        // 5. 動態精準匹配的個人二選一
+        const dilemma = buildDynamicDilemma(player, d, m, dayProfile, allPlayers, baseSeed, globalEvent, usedDilemmaIds);
         const picked = isPlayDay ? (choices[`${d}_${player.id}`] || null) : null;
         const isRevealed = isPlayDay && !!revealed[d];
         let chosenOptionObj = null;
@@ -1655,7 +2095,7 @@
     }
 
     /**************************************************************
-     * 10. 自動翻牌邏輯與主控台控制
+     * 11. 自動翻牌邏輯與主控台控制
      **************************************************************/
     function selectAdminPace(pace) { haptic(12); adminSelectedPace = pace; refreshUI(); }
 
@@ -1675,7 +2115,6 @@
       haptic(15); state.simState.active = false; refreshUI(); await patchSimSilent({ active: false });
     }
 
-    // 核心自動翻牌函式（全員選完自動執行，或由主控台強制跳過掛機者）
     async function autoRevealDay(dayIdx, forceFillMissing = false) {
       if (state.simState.revealed && state.simState.revealed[dayIdx]) return;
 
@@ -1713,7 +2152,6 @@
         } catch (e) {}
       }
 
-      // 最終回合自動翻牌後，單次靜默匯出試算表
       const activeDays = getActiveDaysList();
       if (dayIdx === activeDays[activeDays.length - 1] && !state.simState.sheetSynced) {
         let alreadySynced = false;
@@ -1756,7 +2194,6 @@
       await patchSimSilent({ stepIndex: sIdx, maxStepReached: state.simState.maxStepReached });
     }
 
-    // 玩家選完 A/B：個人版直接翻牌；多人版寫入後檢查「是否全員選好」，全員選好立刻自動翻牌！
     async function submitPlayerSecretChoice(dayIdx, playerId, optionKey, btnEl) {
       haptic(18); triggerSpring(btnEl);
       if (state.simState.revealed && state.simState.revealed[dayIdx]) return;
@@ -1776,7 +2213,6 @@
           body: JSON.stringify(optionKey)
         });
 
-        // 立刻向 Firebase 確認最新名單與選擇，只要大家都選好就直接自動翻牌！
         const [pRes, cRes] = await Promise.all([
           fetch(`${SYNC_NODE_URL}/players.json`),
           fetch(`${SYNC_NODE_URL}/simState/choices.json`)
@@ -1799,7 +2235,7 @@
     }
 
     /**************************************************************
-     * 11. 主畫面路由與渲染
+     * 12. 主畫面路由與渲染
      **************************************************************/
     function refreshUI(skipCardRerender = false) {
       const adminTag = document.getElementById('adminHeaderTag');
@@ -1975,7 +2411,8 @@
         `;
       }).join('');
 
-      const todayGlobalEv = getGlobalEventForDay(dayIdx, state.simState.seed, activeDays);
+      const globalEventsMap = computeWeeklyGlobalEvents(allPlayers, state.simState.seed, activeDays);
+      const todayGlobalEv = globalEventsMap[dayIdx] || null;
       if (todayGlobalEv) { globalBanner.classList.remove('hidden'); globalBanner.innerHTML = buildGlobalEventBannerHtml(todayGlobalEv); }
       else globalBanner.classList.add('hidden');
 
@@ -2212,7 +2649,7 @@
     }
 
     /**************************************************************
-     * 12. 週計畫檢測報告（理想對比條 ＋ 關鍵轉折點 ＋ 聖經經文）
+     * 13. 週計畫檢測報告（理想對比條 ＋ 關鍵轉折點 ＋ 聖經經文）
      **************************************************************/
     function diagnosePlayerWeek(player, allPlayers, baseSeed) {
       const weekResults = simulatePlayerWeek(player, allPlayers, baseSeed);
@@ -2263,11 +2700,11 @@
       } else if (studyDiff <= -3 || (planS >= 10 && temptCount >= Math.ceil(totalPlayedDays * 0.65))) {
         diagCat = 'distracted'; title = studyDiff <= -5 ? '🌊 隨波逐流靈感旅人' : '🎮 計畫趕不上變化代表';
         evaluation = `原定讀書 ${planS}h，但經歷 ${temptCount} 次誘惑破功後降為 ${realS}h，自己的事增至 ${realO}h。`;
-        suggestion = `建議：讀書時手機開勿擾，先專心讀完一段再去打手遊或跳舞！`;
+        suggestion = `建議：讀書時手機開勿擾，先專心讀完一段再去放鬆或從事興趣！`;
       } else if (realS >= 20 && overdrawnDays <= 1) {
         diagCat = 'diligent'; title = hobbyHours >= 6 ? '🌟 文武雙全領航員' : '📘 堅定築夢勤勉學霸';
         evaluation = `實際讀書達 ${realS}h，面對突發考驗守住 ${resistCount}/${totalPlayedDays} 天，日均睡眠 ${avgSleep}h 非常穩健！`;
-        suggestion = `建議：繼續保持自律，也記得準時吃飯並留時間給跳舞、運動與好友聚會！`;
+        suggestion = `建議：繼續保持自律，也記得準時吃飯並留時間給興趣、運動與好友聚會！`;
       } else if (realO >= 35 && realS < 10) {
         diagCat = 'hedonist'; title = hobbyHours > funHours ? '🕺 熱血社團才藝王' : '🏖️ 無憂青春漫遊者';
         evaluation = `這週投入 ${realO}h 做自己的事（興趣 ${hobbyHours}h），但自主讀書僅 ${realS}h。`;
